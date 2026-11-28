@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthèse d’entretien · Observatoire du luxe</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="entretien.css"><link rel="stylesheet" href="synthese.css">
+<script defer src="synthese-data-v8.js"></script><script defer src="synthese-v8.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#fiche">Aller à la synthèse</a>
+<header class="screen-only"><div class="wrap top"><a class="brand" href="index.html">Observatoire du luxe</a><nav aria-label="Raccourcis"><a href="DONNEES.html">Données</a><a href="ENTRETIEN.html">Dossier A4</a><a href="Synthese-douanes-Observatoire.pdf" download>Exemple PDF</a><button id="print" type="button">Imprimer cette sélection</button></nav></div></header>
+<main id="fiche" class="wrap dossier" tabindex="-1">
+<section class="print-sheet" aria-labelledby="titre">
+<p class="eyebrow">Cas d’entretien · Commerce spécialisé et joaillerie</p>
+<h1 id="titre">Suivre les flux<br>et les ventes</h1>
+<p class="deck">Que peut-on lire dans trois publications qui observent des étapes différentes de l’activité&nbsp;?</p>
+<div class="controls screen-only">
+<label>Déclarant <select id="country"></select></label><label>Produit douanier <select id="product"></select></label>
+<label>Année <select id="year"></select></label><label>Destinations <select id="panel"><option value="4">4 destinations</option><option value="12" selected>Jusqu’à 12 destinations</option></select></label>
+</div>
+<h2>Le passage en douane</h2>
+<p id="selection" class="summary" role="status"></p>
+<div class="print-cards">
+<div><strong id="world">—</strong><p>Exportations mondiales du code et du déclarant choisis, en euros courants.</p></div>
+<div><strong id="coverage">—</strong><p>Part du total mondial couverte par les destinations observées dans le panel.</p></div>
+</div>
+<p id="scope" class="print-note"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Part des destinations"><table>
+<thead><tr><th scope="col">Premières destinations du panel</th><th scope="col">Valeur (M€)</th><th scope="col">Part du monde</th></tr></thead>
+<tbody id="destinations"></tbody>
+</table></div>
+<p id="bounds" class="print-note"></p>
+<h3>Sensibilité au choix des destinations</h3>
+<p id="sensitivity"></p>
+<details class="screen-only"><summary>Comparer les cinq années</summary><p>Ce tableau conserve le déclarant et le code choisis. Les deux panels utilisent le même dénominateur mondial pour chaque année.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Historique de couverture"><table><thead><tr><th scope="col">Année</th><th scope="col">Couverture · 4 destinations</th><th scope="col">Couverture · panel élargi</th><th scope="col">Part de la première destination observée · panel élargi</th></tr></thead><tbody id="history"></tbody></table></div></details>
+<div class="screen-only dossier-links"><a href="data/douanes-destinations.csv" download>Détail des destinations (CSV)</a><a href="data/douanes-concentration.csv" download>Concentration (CSV)</a></div>
+</section>
+<section class="print-sheet" aria-labelledby="mesures">
+<p class="eyebrow">Comparaison des mesures</p>
+<h2 id="mesures">Trois lectures de la même année</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Les trois mesures"><table>
+<thead><tr><th scope="col">Source</th><th scope="col">Résultat</th><th scope="col">Ce que la source mesure</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="index.html#douanes">Eurostat Comext</a></th><td id="compare-trade">—</td><td>Valeur déclarée des flux d’un produit. Le partenaire export est la dernière destination connue et le flux peut inclure des réexportations. L’extrait ne ventile pas l’origine de fabrication.</td></tr>
+<tr><th scope="row"><a href="index.html#marche">Insee</a></th><td id="compare-insee">—</td><td>Indice de chiffre d’affaires des commerces spécialisés français, toutes gammes. La normalisation met la moyenne de chaque année à 100.</td></tr>
+<tr><th scope="row"><a href="index.html#finance">LVMH</a></th><td id="compare-lvmh">—</td><td>Ventes consolidées mondiales de la division Montres et joaillerie, en euros courants. Le périmètre suit l’entreprise.</td></tr>
+</tbody>
+</table></div>
+<h3>En entretien</h3>
+<p>Expliquer d’abord l’unité de chaque ligne. Puis choisir une décision concrète, comme la préparation du stock de décembre. Pour l’appliquer en boutique, demander les unités par référence, délais, ruptures, retours et marge avant d’arbitrer.</p>
+<p class="print-note">Les mesures diffèrent par produit, géographie et étape commerciale. Elles peuvent servir à formuler une question, sans qu’un écart entre elles mesure un lien causal ou une part de marché.</p>
+<h3>Sources</h3>
+<ul class="print-sources">
+<li><a href="https://ec.europa.eu/eurostat/web/international-trade-in-goods/database">Eurostat Comext, DS-045409</a></li>
+<li><a href="https://ec.europa.eu/eurostat/cache/metadata/EN/ei_et_esms.htm">Eurostat, définitions du commerce international</a></li>
+<li><a href="https://www.insee.fr/fr/statistiques/serie/010770383">Insee, série 010770383</a></li>
+<li><a href="https://www.lvmh.com/investors/key-figures">LVMH, chiffres clés des divisions</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

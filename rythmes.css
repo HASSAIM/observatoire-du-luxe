@@ -1,0 +1,40 @@
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+#visual{margin:1rem 0}
+#plot{display:block;width:100%;height:clamp(165px,37vw,290px)}
+#legend{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;list-style:none;padding:0;margin:.5rem 0}
+#legend li{display:flex;align-items:center;gap:.45rem;color:var(--muted)}
+.legend-line{width:1.15rem;border-top:.2rem solid currentColor}
+[hidden]{display:none!important}
+@media(max-width:480px){#legend{font-size:.875rem}#plot{height:180px}}
+@media print{
+ header,.controls,#action,#method,#groupes-2026,#douanes-2026,.skip-link{display:none!important}
+ .wrap{width:auto}
+ .content>section{padding:.45rem 0;border:0}
+ .panel{border:0;padding:0}
+ #plot{height:170px}
+ .table-wrap{overflow:visible}
+ table{font-size:9pt}
+}
+
+.content>.rhythm-intro{padding:clamp(1.6rem,4vw,3rem) 0 .8rem;border-bottom:0}
+.content>.rhythm-view{padding:1rem 0 2rem}
+.rhythm-view h2{font-size:clamp(1.7rem,4vw,3.15rem)}
+.rhythm-view th{white-space:normal}
+@media(max-width:600px){
+ .rhythm-view table{font-size:.875rem}
+ .rhythm-view th,.rhythm-view td{padding:.36rem .3rem;min-width:0}
+ .rhythm-view td{overflow-wrap:anywhere}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ html,body{font-size:10pt;line-height:1.3;background:#fff}
+ .content>.rhythm-intro{padding:0 0 .5rem}
+ .content>.rhythm-view{padding:0}
+ .rhythm-intro h1{font-size:28pt;margin-bottom:.4rem}
+ .rhythm-view h2{font-size:19pt}
+ .rhythm-view table th,.rhythm-view table td{padding:.24rem .3rem}
+ .rhythm-view details{display:none}
+ #visual{margin:.4rem 0}
+ #plot{height:135px}
+ #legend{margin:.25rem 0}
+}

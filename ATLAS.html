@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas des résultats · Observatoire du luxe</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atlas.css">
+<script defer src="atlas-data-v9.js"></script><script defer src="atlas-v9.js"></script></head>
+<body>
+<a class="skip-link" href="#analyse">Aller à l’analyse</a>
+<header><div class="wrap top"><a class="brand" href="index.html">Observatoire du luxe</a><nav aria-label="Raccourcis"><a href="DONNEES.html">Données</a><a href="SYNTHESE.html">Entretien</a></nav></div></header>
+<main class="wrap content" id="analyse" tabindex="-1">
+<section class="atlas-head"><p class="eyebrow">Études comparatives</p><h1>Atlas des résultats</h1>
+<p>Comparer les marchés européens et tester ce qui change dans un panel financier quand on retire un groupe.</p>
+<nav class="atlas-links" aria-label="Vues de départ"><a href="#vue=europe&amp;annee=2025&amp;activite=G47&amp;reference=2019">Europe · depuis 2019</a><a href="#vue=marges&amp;exclure=aucun">Marges · panel complet</a><a href="RYTHMES.html">Rythmes mensuels et point 2026</a><a href="ETUDES.html">Lire les études</a></nav></section>
+<section class="atlas-study" aria-labelledby="view-title">
+<div class="panel">
+<div class="controls">
+<label>Étude <select id="view"><option value="europe">Écarts entre pays européens</option><option value="marges">Robustesse des marges</option></select></label>
+<label id="activity-control">Activité <select id="activity"><option value="G47">Commerce de détail</option><option value="G47_NFOOD_X_G473">Non-alimentaire hors carburant</option></select></label>
+<label id="year-control">Année <select id="year"><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></label>
+<label id="base-control">Comparaison <select id="base"><option value="2019">Depuis 2019</option><option value="annuel">Sur un an</option></select></label>
+<label id="exclude-control" hidden>Groupe retiré <select id="exclude"><option value="aucun">Aucun</option><option>LVMH</option><option>Hermès</option><option>Kering</option></select></label>
+<button id="copy" type="button">Copier le lien</button><button id="print" type="button">Imprimer</button><a href="Atlas-marges-Observatoire.pdf" download>Exemple A4</a>
+</div>
+<p id="action" class="note" role="status"></p>
+<h2 id="view-title"></h2><p id="finding" class="summary" aria-live="polite"></p>
+<div id="chart"></div><div class="table-wrap" id="atlas-table" role="region" aria-label="Valeurs détaillées" tabindex="0"></div>
+<p id="study-source" class="note"></p>
+</div>
+</section>
+<section id="effets"><h2>Décomposer les −0,84 point du panel complet</h2><p>Au-delà du retrait d’un groupe, on peut distinguer la variation des marges propres et la variation des poids de vente. Les poids et marges moyennes des deux années rendent la décomposition additive. Ce calcul comptable décrit les contributions et ne détermine pas leurs causes.</p><div id="decomposition" class="table-wrap" role="region" aria-label="Contributions à la variation pondérée" tabindex="0"></div><p><a href="data/etude-variation-marge.csv" download>Contributions du panel (CSV)</a></p></section><section id="lecture"><h2>Guide de lecture</h2><div class="events">
+<article><h3>Comparer un niveau et une croissance</h3><p>Le niveau annuel est la moyenne de douze indices mensuels bruts. Une variation sur un an peut être positive alors que le niveau reste sous 2019. Les pays gardent leur indice propre. La comparaison porte sur les évolutions, sans sommer les marchés.</p></article>
+<article><h3>Tester le poids d’un groupe</h3><p>Les marges sont calculées avec le résultat opérationnel courant et les ventes publiées en euros. La moyenne simple donne une voix par groupe. Le ratio pondéré donne davantage de poids aux groupes qui vendent plus. Retirer un groupe mesure la sensibilité de ce panel.</p></article>
+<article><h3>Reprendre une vue</h3><p>Le lien mémorise les filtres dans la partie qui suit le signe #. Il s’ouvre dans le même dossier local. Pour le déplacer, garde le dossier complet et conserve la partie du lien après le signe #.</p></article>
+<article><h3>Vérifier la source</h3><p>Eurostat couvre sept pays et deux agrégats compatibles. Pour Kering, 2024 est retraité hors Beauté. Les définitions du résultat opérationnel restent celles des entreprises.</p><a href="SOURCES.html">Bibliothèque officielle</a></article>
+</div></section>
+</main></body></html>
