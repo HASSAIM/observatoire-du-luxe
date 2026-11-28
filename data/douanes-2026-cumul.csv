@@ -1,0 +1,10 @@
+﻿geo;pays;hs4;mois_fin;exportations_2025_eur;exportations_2026_eur;croissance_pct;requete
+FR;France;7113;8;4912598306;5610046716;14,197139;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+FR;France;9101;8;569858689;636611431;11,713911;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+FR;France;9102;8;798875140;948387302;18,715335;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+IT;Italie;7113;8;7851582301;7461493617;-4,968281;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+IT;Italie;9101;8;292540160;318402835;8,840726;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+IT;Italie;9102;8;178908093;216087592;20,781340;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+DE;Allemagne;7113;8;1463280285;1283864274;-12,261220;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+DE;Allemagne;9101;8;409366862;390214391;-4,678559;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
+DE;Allemagne;9102;8;748550356;858563867;14,696875;https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV
