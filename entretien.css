@@ -4,7 +4,7 @@
 .print-sheet h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:1.2em}
 .deck{font-size:1.2rem;max-width:45ch}
 .print-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
-.print-cards div{padding:1rem;background:#edf5f1;border-radius:.5rem}
+.print-cards div{padding:1rem;background:#edf1ff;border-radius:.5rem}
 .print-cards strong{font-size:2rem;color:var(--green)}
 .print-cards p{margin:0}
 .dossier li{margin:.5rem 0}
@@ -22,7 +22,7 @@
  .print-sheet+.print-sheet{break-before:page}
  .print-sheet h1{font-size:45pt}
  .print-sheet h2{font-size:24pt;margin-top:.7em}
- .print-cards div{border-top:1pt solid #19584a;background:#fff}
+ .print-cards div{border-top:1pt solid #2347b6;background:#fff}
  .print-cards strong{font-size:25pt}
  .print-note{font-size:9pt}
  .dossier table{font-size:9.5pt}

@@ -35,8 +35,8 @@ function spark(values) {
   const amplitudes=values.map(([,value])=>value);
   const min=Math.min(...amplitudes), max=Math.max(...amplitudes), pad=(max-min || 1)*.08;
   const points=amplitudes.map((v,i)=>[20+i*560/Math.max(1,amplitudes.length-1),128-(v-min+pad)*108/(max-min+2*pad)]);
-  return '<svg class="trend" viewBox="0 0 600 150" role="img" aria-label="Courbe des valeurs dans l’ordre des périodes. Valeurs exactes dans le tableau."><path d="M20 128H580" fill="none" stroke="#c8d5cf"/><polyline fill="none" stroke="#226657" stroke-width="3" vector-effect="non-scaling-stroke" points="'+points.map(p=>p.join(",")).join(" ")+'"/>'+
-    points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="#226657"/>').join("")+'</svg>';
+  return '<svg class="trend" viewBox="0 0 600 150" role="img" aria-label="Courbe des valeurs dans l’ordre des périodes. Valeurs exactes dans le tableau."><path d="M20 128H580" fill="none" stroke="#d1d6e1"/><polyline fill="none" stroke="#254dcc" stroke-width="3" vector-effect="non-scaling-stroke" points="'+points.map(p=>p.join(",")).join(" ")+'"/>'+
+    points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="#254dcc"/>').join("")+'</svg>';
 }
 function initMarket() {
   select("category",unique(markets.map(m=>m.category)),"Horlogerie et joaillerie");

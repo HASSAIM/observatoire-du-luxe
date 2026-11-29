@@ -1,0 +1,5 @@
+.brand.orvance-brand {display:inline-flex;align-items:center;gap:.65rem;color:#12131a;text-decoration:none;white-space:nowrap}
+.orvance-brand img {width:1.75rem;height:1.75rem;display:block}
+.orvance-word {font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1rem;letter-spacing:.22em}
+.orvance-kicker {color:#2348bb;font-weight:650;letter-spacing:.045em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {outline:2px solid #254dcc;outline-offset:3px}

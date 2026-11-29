@@ -7,7 +7,7 @@
 .atlas-bar .track{height:.65rem}
 .atlas-bar .origin{position:absolute;left:50%;top:-.2rem;bottom:-.2rem;border-left:1px solid var(--muted)}
 .atlas-bar .fill{position:absolute;height:100%;background:var(--green);border-radius:.18rem}
-.atlas-bar .negative{background:#994b3c}
+.atlas-bar .negative{background:#983a54}
 [hidden]{display:none!important}
 @media(max-width:480px){.atlas-bar{grid-template-columns:5.4rem 1fr 4.9rem;gap:.3rem;font-size:.9rem}}
 @media print{

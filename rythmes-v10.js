@@ -6,7 +6,7 @@ const months = Array.from({length:12},(_,i) => new Intl.DateTimeFormat("fr",{mon
 const shortMonths = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const pct = new Intl.NumberFormat("fr-FR",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"exceptZero"});
 const decimal = new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const colors = ["#245b8e","#a54c36","#176248"];
+const colors = ["#254dcc","#a24834","#333347"];
 const dashes = [[],[8,4],[2,3]];
 let plotted, csv;
 function options(select,items,selected) {
@@ -78,10 +78,10 @@ function draw() {
   const y=value=>bottom-(value-min+pad)/(max-min+2*pad)*(bottom-top);
   const x=i=>left+(labels.length===1 ? (right-left)/2 : i/(labels.length-1)*(right-left));
   ctx.font="12px -apple-system, sans-serif";
-  ctx.fillStyle="#415451";
+  ctx.fillStyle="#3f4354";
   ctx.textAlign="right";
   [min,anchor,max].filter((a,i,all)=>all.indexOf(a)===i).forEach(value=>{
-    ctx.strokeStyle=value===anchor?"#7f9992":"#d9e2de";
+    ctx.strokeStyle=value===anchor?"#727e9d":"#dde0e8";
     ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();
     ctx.fillText(String(Math.round(value)),left-5,y(value)+4);
   });
