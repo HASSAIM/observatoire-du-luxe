@@ -42,6 +42,28 @@ function renderCatalogue() {
     const format=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
     answer.innerHTML='<article class="panel"><h2>'+name+' · '+format.format(val)+' points</h2><p>France, '+profile.category+' · moyenne 2022–2025 des indices mensuels divisés par la moyenne de leur année. Toutes gammes.</p><p><a href="ETUDES-MARCHE.html#marche">Graphique et tableau</a> · <a href="data/classement-2022-2025.csv" download>Calcul (CSV)</a> · <a href="'+profile.source+'">Source Insee</a></p></article>';
   }
+  const asksRevenue=/\b(chiffre d affaires|ca|ventes nettes|ventes au detail|ventes retail)\b/.test(phrase);
+  const year=annualDates.length===1?annualDates[0]:"";
+  const noFacets=!topic.value&&!resource.value;
+  const canAnswer=noFacets&&asksRevenue&&year&&!/consommation|semaine|estimation|prevision/.test(phrase);
+  if(canAnswer) {
+    const retail=/retail|au detail/.test(phrase), nine=/neuf mois|9 mois|9m|janvier septembre/.test(phrase);
+    const quarter=phrase.match(/\b(?:t([1-4])|([1-4])(?:er|e|eme)? trimestre)\b/);
+    const ending=nine?"09-30":quarter?["03-31","06-30","09-30","12-31"][Number(quarter[1]||quarter[2])-1]:null;
+    const rows=[...window.reperes.extra,...window.societes.extra];
+    const groupChanel=/chanel limited|groupe chanel/.test(phrase);
+    const found=groupChanel&&!ending&&!retail&&!/janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|trimestre|semestre|mensuel|mois/.test(phrase)?window.societes.group.rows.filter(r=>r.period===year+"-12-31").map(r=>({...r,name:"Chanel Limited",type:"groups",id:"chanel-limited",start:year+"-01-01",end:r.period})):
+      ending?rows.filter(r=>phrase.includes(normalize(r.name))&&r.end===year+"-"+ending&&r.grain===(nine?"cumul":"trimestre")&&(r.kind==="Ventes nettes au détail de marque")===retail):[];
+    const matched=found.some(r=>r.type==="groups"&&phrase.includes(normalize(r.name)))?found.filter(r=>r.type==="groups"):found;
+    if(matched.length===1) {
+      const r=matched[0],f=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+      const dates=new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+      const showDate=value=>dates.format(new Date(value+"T12:00:00Z")).replace(/^1 /,"1er ");
+      const entity=r.type==="groups"?"GROUPES":"MARQUES";
+      const file=window.reperes.extra.includes(r)?"moncler-groupe-marques-periodes.csv":"societes-chanel-prada.csv";
+      answer.innerHTML='<article class="panel"><h2>'+r.name+' · '+f.format(r.value)+' '+(r.unit==="M EUR"?"M€":r.unit)+'</h2><p>'+(r.kind||"Chiffre d’affaires publié")+' · '+showDate(r.start)+' – '+showDate(r.end)+'</p><p><a href="'+entity+'.html#'+r.id+'">Fiche</a> · <a href="data/'+file+'" download>CSV</a> · <a href="'+r.source+'">Publication officielle</a></p></article>';
+    }
+  }
   const code=terms.find(t=>Object.hasOwn(window.reperes.products,t));
   if(code&&!topic.value&&!resource.value&&!/consommation|semaine/.test(phrase)) {
     answer.innerHTML='<article class="panel"><h2>'+window.reperes.products[code]+'</h2><p>Position HS '+code+'. Comext mesure la valeur déclarée des flux, qui peuvent comprendre des réexportations.</p><p><a href="ETUDES-MARCHE.html#douanes">Flux par pays et année</a> · <a href="data/douanes-comext.csv" download>Données</a> · <a href="'+window.reperes.nomenclature+'">Nomenclature officielle</a></p></article>';

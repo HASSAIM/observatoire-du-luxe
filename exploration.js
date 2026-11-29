@@ -1,5 +1,8 @@
 "use strict";
-const {brands, groups, markets: baseMarkets, divisions} = window.exploration;
+const {markets: baseMarkets, divisions} = window.exploration;
+const brands=[...window.exploration.brands,window.societes.brand];
+const groups=[...window.exploration.groups,window.societes.group];
+const publishedPeriods=[...window.reperes.extra,...window.societes.extra];
 const markets = [...baseMarkets.map(row=>({
   ...row,
   geo: row.zone==="Monde et destinations" ? "Suisse" : row.geo,
@@ -150,8 +153,8 @@ function initEntities(type) {
     const headers=["Clôture","Chiffre d’affaires","Périmètre","Source"];
     if(type==="groups") headers.splice(2,0,"Marge et indicateur");
     const values=rows.map(r=>[date(r.period),number(r.value)+" "+esc(unitLabel(r.unit)),...(type==="groups"?[number(r.margin)+" % · "+esc(r.profit)]:[]),esc(r.note),external(r.source)]);
-    const more=window.reperes.extra.filter(r=>r.type===type&&r.id===item.id);
-    const details=more.length?'<h3>Trimestres et cumuls publiés</h3>'+table(["Dates","M€","Source"],more.map(r=>[date(r.start)+" – "+date(r.end),number(r.value),external(r.source)]),"Périodes publiées"):"";
+    const more=publishedPeriods.filter(r=>r.type===type&&r.id===item.id);
+    const details=more.length?'<h3>Trimestres et cumuls publiés</h3>'+table(["Dates","Mesure","Montant","Source"],more.map(r=>[date(r.start)+" – "+date(r.end),esc(r.kind||"Chiffre d’affaires"),number(r.value)+" "+unitLabel(r.unit),external(r.source)]),"Périodes publiées"):"";
     const divisionInfo=type==="groups"&&item.id==="lvmh"?'<h3>Activités de LVMH</h3>'+table(["Division","2025, M€","Source"],divisions.map(r=>[r.name,number(r.value),external(r.source)]),"Divisions LVMH"):"";
     const members=type==="groups"?brands.filter(b=>clean(b.group).replaceAll(" ","-")===item.id):[];
     byId("entity-result").innerHTML='<h2>'+esc(item.name)+'</h2>'+meta+
@@ -187,15 +190,15 @@ function initComparison() {
     const [start,end]=limits[q-1].map(m=>year+"-"+m);
     allRows.get(key).push({start,end,value,share,source,note,complete:true,grain:"trimestre",unit:"M EUR",kind:"Chiffre d’affaires consolidé"});
   }
-  for(const r of window.reperes.extra) {
+  for(const r of publishedPeriods) {
     const bucket=allRows.get(r.type+":"+r.id);
     if(!bucket)continue;
-    const existing=bucket.findIndex(x=>x.start===r.start&&x.end===r.end&&x.grain===r.grain);
+    const existing=bucket.findIndex(x=>x.start===r.start&&x.end===r.end&&x.grain===r.grain&&(!r.kind||x.kind===r.kind));
     if(existing>=0) {
       // Le trimestriel civil existant garde son éventuelle part annuelle et sa source.
       continue;
     }
-    bucket.push({...r,complete:true,note:"Euros courants, période civile publiée.",kind:r.type==="groups"?"Chiffre d’affaires consolidé":"Chiffre d’affaires de marque"});
+    bucket.push({...r,complete:true,note:r.note||"Euros courants, période civile publiée.",kind:r.kind||(r.type==="groups"?"Chiffre d’affaires consolidé":"Chiffre d’affaires de marque")});
   }
   const periodKey=r=>r.start+"|"+r.end;
   function updatePeriods() {
@@ -205,8 +208,8 @@ function initComparison() {
     byId("period-help").textContent=trade?"Les flux concernent des déclarants et produits, sans ventilation par groupe ou marque.":
       "Les dates indiquent les mois couverts. Un exercice fiscal peut suivre d’autres dates que l’année civile. Aucun montant d’entreprise par mois, semaine ou début/fin de mois n’est estimé.";
     if(trade){renderResults();return;}
-    const grain=select("grain",metric==="season"?[["trimestre","Trimestre civil"]]:[["annee","Année ou exercice"],["trimestre","Trimestre civil"],["cumul","Cumul depuis janvier"]]);
-    const periods=[...new Map([...allRows.values()].flat().filter(r=>r.grain===grain&&(metric!=="season"||r.share!=null)).map(r=>[periodKey(r),r])).values()]
+    const grain=select("grain",metric==="season"?[["trimestre","Trimestre civil"]]:metric==="retail"?[["cumul","Cumul depuis janvier"]]:[["annee","Année ou exercice"],["trimestre","Trimestre civil"],["cumul","Cumul depuis janvier"]]);
+    const periods=[...new Map([...allRows.values()].flat().filter(r=>r.grain===grain&&(metric!=="season"||r.share!=null)&&(metric!=="retail"||r.kind==="Ventes nettes au détail de marque")).map(r=>[periodKey(r),r])).values()]
       .sort((a,b)=>b.end.localeCompare(a.end)||b.start.localeCompare(a.start));
     select("period",periods.map(r=>[periodKey(r),periodLabel(r.start,r.end)]),grain==="annee"?"2025-01-01|2025-12-31":undefined);
     renderResults();
@@ -222,7 +225,8 @@ function initComparison() {
     const included=all.filter(i=>selected.has(i.key));
     const compatible=new Map(), excluded=[];
     for(const item of included) {
-      const row=allRows.get(item.key).find(r=>r.grain===byId("grain").value && periodKey(r)===byId("period").value);
+      const options=allRows.get(item.key).filter(r=>r.grain===byId("grain").value&&periodKey(r)===byId("period").value);
+      const row=options.find(r=>metric==="retail"?r.kind==="Ventes nettes au détail de marque":r.kind!=="Ventes nettes au détail de marque");
       if(!row || !row.complete || (metric==="season"&&row.share==null) || !row.start) {
         excluded.push([item,row&&!row.complete?"Période couverte seulement en partie.":row&&!row.start?"Date de début fiscal non harmonisée.":allRows.get(item.key).length?"Aucun chiffre compatible pour cette période et cette mesure.":"Aucun chiffre individuel retenu."]);
         continue;
