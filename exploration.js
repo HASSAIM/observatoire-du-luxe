@@ -115,7 +115,7 @@ function initMarket() {
   for(const id of ["category","zone","series"]) byId(id).addEventListener("change",render);
   const shortcuts={
     "#ue27":["Commerce total","Europe (UE à 27)"],"#monde":["Habillement","Monde"],
-    "#allemagne":["Commerce total","Allemagne"],"#mois-fr":["Horlogerie et joaillerie","France"],
+    "#allemagne":["Commerce total","Allemagne"],"#mois-fr":["Horlogerie et joaillerie","France","Bijouteries et horlogeries"],
     "#export-fr":["Horlogerie et joaillerie","France","7113"]
   };
   function fromHash() {
@@ -123,7 +123,7 @@ function initMarket() {
     if(filters) {byId("category").value=filters[0];byId("zone").value=filters[1];}
     render();
     if(filters?.[2]) {
-      const option=[...byId("series").options].find(o=>o.value===window.productLabels[filters[2]]);
+      const option=[...byId("series").options].find(o=>o.value===(window.productLabels[filters[2]]||filters[2]));
       if(option){byId("series").value=option.value;render();}
     }
   }
