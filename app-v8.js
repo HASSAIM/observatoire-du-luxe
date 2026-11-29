@@ -10,6 +10,7 @@ const names = Array.from({ length: 12 }, (_, i) =>
   new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, i, 1)))
 );
 const category = get("category");
+const categories = series.map(item => [item.id, item.title]);
 const selectedSeries = () => series.find(item => item.id === category.value);
 const availableYears = item => Object.keys(item.monthly).map(Number);
 const groupYears = [...new Set(groups.map(row => row[0]))];
@@ -45,9 +46,9 @@ function monthlyStats(item, start, end, excludeDisruption = false) {
   return { calendar, ranked, size: rows.length };
 }
 
+if(category){
 const start = get("start");
 const end = get("end");
-const categories = series.map(item => [item.id, item.title]);
 options(category, categories, series[0].id);
 get("headline-index").textContent = decimal.format(monthlyStats(series[0], 2022, 2025).calendar[11].value);
 
@@ -119,6 +120,10 @@ get("monthly-copy").addEventListener("click", async () => {
   }
 });
 
+
+renderMonths();
+}
+if(get("group-year")){
 const groupYear = get("group-year");
 const group = get("group");
 const unit = get("unit");
@@ -159,6 +164,8 @@ function renderGroups() {
 }
 groupYear.addEventListener("change", resetGroupOptions);
 [group, unit].forEach(element => element.addEventListener("change", renderGroups));
+resetGroupOptions();
+}
 function table(id, headers, rows) {
   get(id).innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="${headers[0]}"><table>
   <thead><tr>${headers.map(value => `<th scope="col">${value}</th>`).join("")}</tr></thead>
@@ -166,6 +173,7 @@ function table(id, headers, rows) {
   </table></div>`;
 }
 
+if(get("group-history")){
 table("group-history", ["Année civile", "Panel constant", "T1", "T2", "T3", "T4"], groupYears.map(year => {
   const rows = groups.filter(row => row[0] === year && referenceNames.includes(row[1]));
   return [year, cohort, ...[0, 1, 2, 3].map(i => pct.format(mean(rows.map(([, , q]) => q[i] / q.reduce((a, b) => a + b, 0)))))];
@@ -174,6 +182,8 @@ const kering2025 = groups.find(([year, name]) => year === 2025 && name === "Keri
 const change = pct.format(kering2025 / keringRestated.total - 1);
 get("kering-comparison").innerHTML = `Kering hors Beauté passe de ${integer.format(keringRestated.total)} M€ en 2024 retraité à ${integer.format(kering2025)} M€ en 2025, soit ${change} en données publiées. <a href="${keringRestated.source}">Document financier Kering</a>`;
 
+}
+if(get("forecast-year")){
 function renderForecast() {
   const selected = get("forecast-year").value;
   table("forecast-table", ["Catégorie", "Mois", "Même mois N−1", "N−1 ajusté", "Ajusté avec retard"], forecast
@@ -185,6 +195,15 @@ function renderForecast() {
 }
 get("forecast-year").addEventListener("change", renderForecast);
 
+renderForecast();
+}
+const signed = new Intl.NumberFormat("fr-FR", {
+  style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero"
+});
+const optionalPercent = rate => rate === null ? "—" : signed.format(rate);
+const marginDelta = rate => rate === null ? "—" : `${rate > 0 ? "+" : ""}${decimal.format(rate * 100)} pts`;
+
+if(get("division-year")){
 const divisionYear = get("division-year");
 const divisionName = get("division-name");
 const divisionYears = [...new Set(divisions.map(row => row[0]))];
@@ -208,12 +227,6 @@ const financeGroup = get("finance-group");
 const financeSegment = get("finance-segment");
 const financeGroups = [...new Set(finance.map(row => row[0]))];
 options(financeGroup, financeGroups.map(name => [name, name]), "LVMH");
-const signed = new Intl.NumberFormat("fr-FR", {
-  style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero"
-});
-const optionalPercent = rate => rate === null ? "—" : signed.format(rate);
-const marginDelta = rate => rate === null ? "—" : `${rate > 0 ? "+" : ""}${decimal.format(rate * 100)} pts`;
-
 function setFinanceSegments() {
   const segments = [...new Set(finance.filter(row => row[0] === financeGroup.value).map(row => row[1]))];
   options(financeSegment, segments.map(segment => [segment, segment]), segments[0]);
@@ -248,6 +261,10 @@ function renderContributions() {
 contributionYear.addEventListener("change", renderContributions);
 renderContributions();
 
+setFinanceSegments();
+renderDivisions();
+}
+if(category){
 const eventCategory = get("event-category");
 const shortDate = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
 options(eventCategory, categories, series[0].id);
@@ -400,20 +417,17 @@ function renderTrade() {
 
 }
 renderTrade();
+renderEvents();
+setFhPeriods();
+setIntlCategories();
+}
+if(get("cucinelli-table")){
 table("cucinelli-table", ["Région","Ventes 2024 (M€)","Ventes 2025 (M€)","Variation","Part 2025"],
   cucinelli.regions.map(([name,prior,current]) => [
     name, money.format(prior), money.format(current), signed.format(current/prior-1), pct.format(current/cucinelli.totals[1])
   ]));
 
-renderMonths();
-resetGroupOptions();
-setFinanceSegments();
-renderDivisions();
-renderForecast();
-renderEvents();
-setFhPeriods();
-setIntlCategories();
-
+}
 const navigationMenus = [...document.querySelectorAll(".nav-menu")];
 for (const menu of navigationMenus) {
   menu.addEventListener("toggle", () => {

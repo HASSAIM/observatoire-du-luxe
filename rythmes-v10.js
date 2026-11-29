@@ -156,7 +156,7 @@ get("print").addEventListener("click",()=>window.print());
 loadState();
 
 const companyInteger = new Intl.NumberFormat("fr-FR");
-get("company-rows").replaceChildren(...data.groupUpdates.map(([group,scope,prior,current,reported,comparable,method,...sources])=>{
+get("company-rows")?.replaceChildren(...data.groupUpdates.map(([group,scope,prior,current,reported,comparable,method,...sources])=>{
   const tr=document.createElement("tr");
   const title=document.createElement("th");
   title.scope="row";title.textContent=`${group} · ${scope}`;tr.append(title);

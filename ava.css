@@ -1,0 +1,13 @@
+.ava{max-width:900px;padding-block:clamp(1.6rem,5vw,4rem)}
+.ava-intro{max-width:45rem;margin-bottom:1.5rem}
+.ava-intro h1{margin-bottom:.45rem}
+.ava label{display:block;font-weight:700}
+.ava textarea{display:block;width:100%;margin:.45rem 0 .7rem;padding:.8rem;background:#08080b;color:var(--ink);border:1px solid #55505c;border-radius:.6rem;font:inherit;resize:vertical}
+.ava textarea:focus-visible{outline:2px solid var(--orvance-accent);outline-offset:3px}
+.ava-examples{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.ava-examples button{font-size:.88rem}
+#orvance-ai{background:#f4a6df;color:#17101a;font-weight:700}
+#orvance-ai-report:empty{display:none}
+#orvance-ai-report section{margin-block:1.2rem}
+.ava .trend{max-width:100%;background:#101013}
+.primary-nav a[href="AVA.html"]{font-weight:750;color:#f4a6df}

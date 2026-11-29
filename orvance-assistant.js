@@ -6,7 +6,7 @@
   if(!endpoint || !/^https:\/\/[a-z0-9.-]+\.workers\.dev\/analyse$/.test(endpoint))return;
   if(location.protocol==="file:"){
     const link=document.createElement("a");
-    link.href="https://hassaim.github.io/observatoire-du-luxe/DONNEES.html";
+    link.href="https://hassaim.github.io/observatoire-du-luxe/AVA.html";
     link.textContent="Ouvrir l’assistant en ligne";
     trigger.replaceWith(link);
     return;
@@ -105,7 +105,12 @@
       output.append(create("h3","Limites"),list);
     }
   }
-  trigger.addEventListener("click",async()=>{
+  document.querySelectorAll(".ava-examples button").forEach(example=>example.addEventListener("click",()=>{
+    question.value=example.dataset.question;
+    question.focus();
+  }));
+  document.getElementById("ava-form").addEventListener("submit",async event=>{
+    event.preventDefault();
     const value=question.value.trim();
     if(value.length<4){output.textContent="Saisis une question pour lancer l’analyse.";question.focus();return;}
     trigger.disabled=true;output.textContent="Calcul des résultats…";output.setAttribute("aria-busy","true");

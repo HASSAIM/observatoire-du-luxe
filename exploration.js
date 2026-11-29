@@ -8,7 +8,7 @@ const markets = [...baseMarkets.map(row=>({
   geo: row.zone==="Monde et destinations" ? "Suisse" : row.geo,
   series: row.zone==="Monde et destinations" ? row.series+" → "+row.geo :
     row.series.replace(/.* · HS (7113|9101|9102)$/,(_,code)=>window.productLabels[code]).replace(/Commerce spécialisé · NAF (47\.77Z|47\.75Z|47\.71Z|47\.72B)/,(_,code)=>({"47.77Z":"Bijouteries et horlogeries","47.75Z":"Parfumeries et beauté","47.71Z":"Magasins de vêtements","47.72B":"Maroquinerie et articles de voyage"})[code])
-})), ...window.reperes.markets];
+})), ...window.reperes.markets.map(row=>({...row,values:window.euHistory?.[row.category==="Commerce total"?"G47":row.category==="Non-alimentaire"?"G47_NFOOD_X_G473":""]||row.values}))];
 const byId = id => document.getElementById(id);
 const clean = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const french = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 2});
