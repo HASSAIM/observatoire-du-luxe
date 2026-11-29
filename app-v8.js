@@ -185,19 +185,6 @@ function renderForecast() {
 }
 get("forecast-year").addEventListener("change", renderForecast);
 
-table("swatch-table", ["Année", "S1 (M CHF)", "S2 (M CHF)", "Exercice (M CHF)", "Part S2", "Publications"], semesters.map(
-  ([year, , first, total, , scope, firstSource, totalSource]) => [
-    year, money.format(first), money.format(total-first), money.format(total), pct.format((total-first)/total),
-    `<a href="${firstSource}" aria-label="Premier semestre Swatch ${year}">S1</a> · <a href="${totalSource}" aria-label="Exercice Swatch ${year}">Année</a><br><small>${scope}</small>`
-  ]));
-
-table("burberry-table", ["Clôture de l’exercice", "T1", "T2", "T3", "T4", "Total", "Part du T3"], burberry.retail.map(
-  ([closing, quarters, total]) => [
-    closing.split("-").reverse().join("/"), ...quarters.map(money.format), money.format(total), pct.format(quarters[2] / total)
-  ]));
-get("burberry-sources").innerHTML = ["T1", "Semestre", "T3", "Total annuel"].map((label, index) =>
-  `<a href="${burberry.sources[index]}">${label} Burberry</a>`).join(" · ");
-
 const divisionYear = get("division-year");
 const divisionName = get("division-name");
 const divisionYears = [...new Set(divisions.map(row => row[0]))];
@@ -379,7 +366,7 @@ const tradeControls = {
   flow: get("trade-flow"), year: get("trade-year")
 };
 const tradeOptions = {
-  product: Object.entries(comext.products).map(([code, label]) => [code, `${code} · ${label}`]),
+  product: Object.entries(window.reperes.products).map(([code, label]) => [code, `${label} (HS ${code})`]),
   reporter: Object.entries(comext.reporters), partner: Object.entries(comext.partners),
   flow: Object.entries(comext.flows), year: [2021,2022,2023,2024,2025].map(year => [year, year])
 };

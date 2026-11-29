@@ -26,3 +26,11 @@
 @media(max-width: 30rem) {
   .exploration .controls {grid-template-columns: 1fr;}
 }
+.question-links{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.4rem}
+.question-links a{padding:.55rem .75rem;border:1px solid #b7c5f3;border-radius:.65rem;background:#f0f3ff;color:#2347b6;font-weight:600}
+.question-links a:hover,.question-links a:target{background:#dfe7ff}
+.interactive-chart .trend{margin-bottom:.25rem}
+.interactive-chart .plot-point{fill:#254dcc;transition:fill .12s ease}
+.interactive-chart .plot-point.active{fill:#12131a;stroke:#fff;stroke-width:2}
+.chart-reading{font-variant-numeric:tabular-nums;font-weight:650;padding:.1rem .35rem;margin-top:0}
+@media(prefers-reduced-motion:reduce){.interactive-chart .plot-point{transition:none}}

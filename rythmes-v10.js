@@ -173,7 +173,7 @@ get("company-rows").replaceChildren(...data.groupUpdates.map(([group,scope,prior
 }));
 
 const tradeProduct = get("trade-point-product");
-options(tradeProduct,Object.entries(data.tradePoint.products).map(([code,label])=>[code,`${code} · ${label}`]),"7113");
+options(tradeProduct,Object.entries(window.reperes.products).map(([code,label])=>[code,`${label} (HS ${code})`]),"7113");
 function renderTradePoint() {
   const rows=data.tradePoint.rows.filter(row=>row[2]===tradeProduct.value);
   const bound=rows[0][3];

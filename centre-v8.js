@@ -23,19 +23,49 @@ const rules = {tableau:row=>Boolean(row[5]),csv:row=>Boolean(row[6]),source:row=
 const sourcesLabel = url => /\.pdf(?:[?#]|$)|download-file/.test(url) ? "Document source" : "Source";
 function renderCatalogue() {
   const phrase=normalize(search.value);
-  const terms=phrase.split(" ").filter(Boolean);
+  const ignored=new Set("quel quels quelle quelles est sont ce que qui quoi combien comment ou quand de du des la le les l d un une au aux en a se t plus fort forte faible mois donne moi peux tu je veux pour sur par".split(" "));
+  const equivalent={ventes:"ventes",vente:"ventes",exporte:"export",exportations:"export",exportation:"export",bijoux:"joaillerie",bijouterie:"joaillerie",montre:"horlogerie",montres:"horlogerie",vetements:"habillement",vetement:"habillement",allemand:"allemagne",mondial:"monde",mondiale:"monde",chiffre:"chiffre",affaires:"affaires"};
+  const terms=phrase.split(" ").filter(t=>t&&!ignored.has(t)).map(t=>equivalent[t]||t);
+  const countries=["france","allemagne","italie","suisse","espagne","belgique","autriche","japon","monde","europe","pays bas","etats unis"];
+  const annualDates=phrase.match(/\b20[0-9]{2}\b/g)||[];
+  const answer=document.getElementById("question-answer");
+  const category=terms.includes("horlogerie")||terms.includes("joaillerie")?"Horlogerie et joaillerie":terms.includes("habillement")?"Habillement":terms.includes("maroquinerie")?"Maroquinerie":terms.some(t=>["beaute","parfumerie","parfum"].includes(t))?"Beauté":"";
+  const namedCountries=countries.filter(c=>phrase.includes(c));
+  const profile=window.exploration.markets.find(m=>m.geo==="France"&&m.category===category&&m.values.length===12&&m.values[0][0].length===2);
+  const asksMonth=/\bmois\b/.test(phrase)&&/\b(fort|forts|faible|faibles|pic|haut|bas|meilleur|meilleurs|pire)\b/.test(phrase);
+  const preciseWindow=!annualDates.length||(annualDates.length===2&&annualDates[0]==="2022"&&annualDates[1]==="2025");
+  answer.innerHTML="";
+  if(!topic.value&&!resource.value&&asksMonth&&profile&&preciseWindow&&namedCountries.every(c=>c==="france")&&!terms.includes("export")&&!/semaine|hebdomad|consommation/.test(phrase)) {
+    const low=/\b(faible|faibles|bas|pire)\b/.test(phrase);
+    const [month,val]=profile.values.reduce((a,b)=>(low?a[1]<b[1]:a[1]>b[1])?a:b);
+    const name=new Intl.DateTimeFormat("fr-FR",{month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2024,Number(month)-1,1)));
+    const format=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+    answer.innerHTML='<article class="panel"><h2>'+name+' · '+format.format(val)+' points</h2><p>France, '+profile.category+' · moyenne 2022–2025 des indices mensuels divisés par la moyenne de leur année. Toutes gammes.</p><p><a href="ETUDES-MARCHE.html#marche">Graphique et tableau</a> · <a href="data/classement-2022-2025.csv" download>Calcul (CSV)</a> · <a href="'+profile.source+'">Source Insee</a></p></article>';
+  }
+  const code=terms.find(t=>Object.hasOwn(window.reperes.products,t));
+  if(code&&!topic.value&&!resource.value&&!/consommation|semaine/.test(phrase)) {
+    answer.innerHTML='<article class="panel"><h2>'+window.reperes.products[code]+'</h2><p>Position HS '+code+'. Comext mesure la valeur déclarée des flux, qui peuvent comprendre des réexportations.</p><p><a href="ETUDES-MARCHE.html#douanes">Flux par pays et année</a> · <a href="data/douanes-comext.csv" download>Données</a> · <a href="'+window.reperes.nomenclature+'">Nomenclature officielle</a></p></article>';
+  }
   const visible=catalogue.map(row=>{
     if((topic.value && row[2]!==topic.value)||(resource.value&&!rules[resource.value](row))) return null;
     const name=normalize(row[1]), tags=expanded([row[2],row[8]||"",row[1]].join(" "));
     const rest=expanded([row[3],row[4],row[7]].join(" "));
+    if(namedCountries.length&&!namedCountries.every(c=>tags.includes(c)||rest.includes(c)))return null;
+    if(annualDates.length&&!annualDates.every(y=>{
+      if(rest.includes(y)||tags.includes(y))return true;
+      const bounds=row[3].match(/(20[0-9]{2})[–-](20[0-9]{2})/);
+      return bounds&&Number(y)>=Number(bounds[1])&&Number(y)<=Number(bounds[2]);
+    })) return null;
     const rank=terms.map(t=>name.includes(t)?9:tags.includes(t)?5:rest.includes(t)?1:0);
-    if(rank.includes(0)) return null;
+    const words=terms.filter(t=>!/^20[0-9]{2}$/.test(t));
+    const covered=words.filter(t=>name.includes(t)||tags.includes(t)||rest.includes(t)).length;
+    if(words.length&&covered<Math.max(1,Math.ceil(words.length*.6))) return null;
     return {row,score:rank.reduce((a,b)=>a+b,0)+(phrase&&name.includes(phrase)?12:0)};
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
-  count.textContent=visible.length===1?"1 résultat":visible.length+" résultats";
+  count.textContent=visible.length===1?"1 document associé":visible.length?visible.length+" documents associés":"";
   results.innerHTML=visible.map(({row:[id,title,category,coverage,description,view,download,source]})=>'<article id="'+id+'"><p class="eyebrow">'+category+'</p><h2>'+title+'</h2><p><strong>'+coverage+'</strong></p><p>'+description+'</p><p class="catalogue-links">'+
     [view&&'<a href="'+view+'">Étude ou tableau</a>',download&&'<a href="'+download+'" download>CSV</a>',source&&'<a href="'+source+'">'+sourcesLabel(source)+'</a>','<a href="#'+id+'">Lien direct</a>'].filter(Boolean).join(" · ")+'</p></article>').join("") ||
-    "<p>Aucun résultat. Essayez un code comme 7113, un nom comme Gucci ou retirez un filtre.</p>";
+    (answer.innerHTML?"":"<p>Aucun résultat. Essayez un code comme 7113, un nom comme Gucci ou retirez un filtre.</p>");
 }
 search.addEventListener("input",renderCatalogue);
 topic.addEventListener("change",renderCatalogue);
