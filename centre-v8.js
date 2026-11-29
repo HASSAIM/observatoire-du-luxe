@@ -45,9 +45,9 @@ function renderCatalogue() {
   const asksRevenue=/\b(chiffre d affaires|ca|ventes nettes|ventes au detail|ventes retail)\b/.test(phrase);
   const year=annualDates.length===1?annualDates[0]:"";
   const noFacets=!topic.value&&!resource.value;
-  const canAnswer=noFacets&&asksRevenue&&year&&!/consommation|semaine|estimation|prevision/.test(phrase);
+  const canAnswer=noFacets&&asksRevenue&&year&&namedCountries.every(country=>country==="monde")&&!/consommation|semaine|estimation|prevision|ameriques|asie|suisse|afrique|region/.test(phrase);
   if(canAnswer) {
-    const retail=/retail|au detail/.test(phrase), nine=/neuf mois|9 mois|9m|janvier septembre/.test(phrase);
+    const retail=/retail|au detail/.test(phrase), nine=/(?:neuf|9)(?: premiers)? mois|9m|janvier septembre/.test(phrase);
     const quarter=phrase.match(/\b(?:t([1-4])|([1-4])(?:er|e|eme)? trimestre)\b/);
     const ending=nine?"09-30":quarter?["03-31","06-30","09-30","12-31"][Number(quarter[1]||quarter[2])-1]:null;
     const rows=[...window.reperes.extra,...window.societes.extra];
@@ -61,7 +61,7 @@ function renderCatalogue() {
       const showDate=value=>dates.format(new Date(value+"T12:00:00Z")).replace(/^1 /,"1er ");
       const entity=r.type==="groups"?"GROUPES":"MARQUES";
       const file=window.reperes.extra.includes(r)?"moncler-groupe-marques-periodes.csv":"societes-chanel-prada.csv";
-      answer.innerHTML='<article class="panel"><h2>'+r.name+' · '+f.format(r.value)+' '+(r.unit==="M EUR"?"M€":r.unit)+'</h2><p>'+(r.kind||"Chiffre d’affaires publié")+' · '+showDate(r.start)+' – '+showDate(r.end)+'</p><p><a href="'+entity+'.html#'+r.id+'">Fiche</a> · <a href="data/'+file+'" download>CSV</a> · <a href="'+r.source+'">Publication officielle</a></p></article>';
+      answer.innerHTML='<article class="panel"><h2>'+r.name+' · '+f.format(r.value)+' '+(r.unit==="M EUR"?"M€":r.unit)+'</h2><p>'+(r.kind||"Chiffre d’affaires publié")+' · '+showDate(r.start)+' – '+showDate(r.end)+' · périmètre mondial de l’entreprise</p><p><a href="'+entity+'.html#'+r.id+'">Fiche</a> · <a href="data/'+file+'" download>CSV</a> · <a href="'+r.source+'">Publication officielle</a></p></article>';
     }
   }
   const code=terms.find(t=>Object.hasOwn(window.reperes.products,t));
