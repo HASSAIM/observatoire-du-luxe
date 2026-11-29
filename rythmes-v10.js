@@ -6,7 +6,7 @@ const months = Array.from({length:12},(_,i) => new Intl.DateTimeFormat("fr",{mon
 const shortMonths = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const pct = new Intl.NumberFormat("fr-FR",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"exceptZero"});
 const decimal = new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const colors = ["#254dcc","#a24834","#333347"];
+const colors = ["#f4a6df","#efb49d","#bba8ef"];
 const dashes = [[],[8,4],[2,3]];
 let plotted, csv;
 function options(select,items,selected) {
@@ -78,17 +78,19 @@ function draw() {
   const y=value=>bottom-(value-min+pad)/(max-min+2*pad)*(bottom-top);
   const x=i=>left+(labels.length===1 ? (right-left)/2 : i/(labels.length-1)*(right-left));
   ctx.font="12px -apple-system, sans-serif";
-  ctx.fillStyle="#3f4354";
+  const printing=window.matchMedia("print").matches;
+  const palette=printing?["#254dcc","#a24834","#333347"]:colors;
+  ctx.fillStyle=printing?"#333347":"#d6cddb";
   ctx.textAlign="right";
   [min,anchor,max].filter((a,i,all)=>all.indexOf(a)===i).forEach(value=>{
-    ctx.strokeStyle=value===anchor?"#727e9d":"#dde0e8";
+    ctx.strokeStyle=value===anchor?"#a7a0ad":printing?"#ddd9e3":"#3c3842";
     ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();
     ctx.fillText(String(Math.round(value)),left-5,y(value)+4);
   });
   ctx.textAlign="center";
   labels.forEach((label,i)=>{ if (width>440 || i%2===0) ctx.fillText(shortMonths[i],x(i),height-7); });
   lines.forEach(({values:series},i)=>{
-    ctx.strokeStyle=colors[i];ctx.fillStyle=colors[i];ctx.lineWidth=2.5;ctx.setLineDash(dashes[i]);
+    ctx.strokeStyle=palette[i];ctx.fillStyle=palette[i];ctx.lineWidth=2.5;ctx.setLineDash(dashes[i]);
     ctx.beginPath();
     series.forEach((value,j)=>{ if(j)ctx.lineTo(x(j),y(value));else ctx.moveTo(x(j),y(value)); });
     ctx.stroke();
@@ -173,7 +175,7 @@ get("company-rows").replaceChildren(...data.groupUpdates.map(([group,scope,prior
 }));
 
 const tradeProduct = get("trade-point-product");
-options(tradeProduct,Object.entries(window.reperes.products).map(([code,label])=>[code,`${label} (HS ${code})`]),"7113");
+options(tradeProduct,Object.entries(window.productLabels).map(([code,label])=>[code,`${label}`]),"7113");
 function renderTradePoint() {
   const rows=data.tradePoint.rows.filter(row=>row[2]===tradeProduct.value);
   const bound=rows[0][3];

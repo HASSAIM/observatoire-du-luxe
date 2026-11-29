@@ -3,3 +3,59 @@
 .orvance-word {font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1rem;letter-spacing:.22em}
 .orvance-kicker {color:#2348bb;font-weight:650;letter-spacing:.045em}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {outline:2px solid #254dcc;outline-offset:3px}
+
+/* Interface écran. Les fiches imprimées conservent leur fond papier. */
+@media screen {
+  :root{color-scheme:dark;--bg:#000;--paper:#101013;--ink:#f5f2f6;--muted:#b9b4c0;--line:#303037;--green:#f4a6df;--mint:#302330;--dark:#08080a;--orvance-accent:#f4a6df;--orvance-hover:#211926;--orvance-ease:cubic-bezier(.2,.75,.25,1)}
+  html,body{background:#000;color:var(--ink)}
+  header{background:#000;border-color:var(--line);backdrop-filter:none}
+  .brand.orvance-brand{color:var(--ink)}
+  .orvance-kicker,.eyebrow{color:var(--muted)}
+  .primary-nav a{color:var(--muted);position:relative;padding:.3rem 0;transition:color 160ms var(--orvance-ease)}
+  .primary-nav a[aria-current=page],.primary-nav a:hover{color:var(--ink)}
+  .primary-nav a[aria-current=page]{text-decoration-color:var(--orvance-accent)}
+  ::selection{background:#f4a6df;color:#16101a}
+  :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--orvance-accent);outline-offset:4px}
+  :is(button,select,input[type=search],input[type=text]){color:var(--ink);background:#17171c;border:1px solid #54515c;min-height:2.6rem;accent-color:var(--orvance-accent)}
+  :is(button,summary,.question-links a){transition:background-color 160ms var(--orvance-ease),border-color 160ms var(--orvance-ease),transform 160ms var(--orvance-ease),color 160ms var(--orvance-ease)}
+  :is(button,.question-links a):active{transform:translateY(1px) scale(.98)}
+  button[aria-pressed=true]{border-color:var(--orvance-accent);color:var(--orvance-accent)}
+  @media(hover:hover){button:hover,.question-links a:hover{background:var(--orvance-hover);border-color:var(--orvance-accent)}}
+  .question-links a,.question-links a:target{color:var(--ink);background:#101013;border-color:#3e3542;text-decoration:none}
+  .question-links a:target{border-color:var(--orvance-accent);color:var(--orvance-accent)}
+  .exposure{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:end;margin:.8rem 0}
+  .exposure h3{margin:0;font-weight:500;color:var(--muted);font-size:.9rem}
+  .market-meta{font-size:.88rem;color:var(--muted);margin:.4rem 0}
+  .market-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .85rem;margin:.55rem 0}
+  .market-tools a{font-size:.875rem}
+  .trend{background:#08080b;border:1px solid var(--line);max-width:none;border-radius:.65rem}
+  .trend .curve{stroke:#f4a6df}
+  .trend .axis{stroke:#44414b}
+  .interactive-chart .plot-point{fill:#f4a6df;stroke:#141017;stroke-width:1;transition:fill 150ms,stroke 150ms}
+  .interactive-chart .plot-point.active{fill:#fff;stroke:#f4a6df;stroke-width:3}
+  .interactive-chart:focus-visible{border-radius:.65rem}
+  .chart-reading{min-height:1.6rem;color:#f4a6df;margin-bottom:0}
+  .table-wrap tbody tr:nth-child(even){background:#18171d}
+  .table-wrap tbody tr:hover{background:#231d27}
+  .bar-row .track{background:#292730}
+  .bar-row .bar{background:#b69ad8}
+  .bar-row .bar.peak{background:#f4a6df}
+  .bar-row .marker{border-color:#ebe5ee}
+  .print-sheet,.print-cards div{background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .exploration fieldset{border-color:var(--line)}
+  .picks label:has(:checked){color:var(--orvance-accent)}
+  .section-head h2,.exploration section h2{letter-spacing:-.035em}
+  .exploration .explore-title{margin-bottom:1.3rem}
+  .exploration .explore-title h1{letter-spacing:-.07em}
+  .exploration .explore-title p{margin-bottom:.55rem}
+  .exploration .question-links{margin-bottom:1rem}
+  .exploration .controls{padding-bottom:.7rem}
+  .content>section{padding-block:clamp(1.8rem,4vw,3.4rem)}
+  dialog,.nav-menu>div,.skip-link:focus{background:var(--paper);color:var(--ink)}
+  .result-enter{animation:orvance-reveal 220ms var(--orvance-ease) both}
+  @keyframes orvance-reveal{from{opacity:.48;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:480px){.exposure{grid-template-columns:1fr}.question-links{gap:.35rem}.question-links a{padding:.35rem .55rem;font-size:.875rem}.top nav{gap:.3rem .8rem}}
+  @media(prefers-reduced-motion:reduce){.result-enter{animation:none}:is(.primary-nav a,button,summary,.question-links a,.plot-point){transition:none!important;transform:none!important}html{scroll-behavior:auto}}
+}
+
+@media screen { .row-scope{margin:.2rem 0 0}.row-scope p{white-space:normal;min-width:12rem;margin:.25rem 0} }

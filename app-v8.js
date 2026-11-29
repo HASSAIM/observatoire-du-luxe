@@ -366,7 +366,7 @@ const tradeControls = {
   flow: get("trade-flow"), year: get("trade-year")
 };
 const tradeOptions = {
-  product: Object.entries(window.reperes.products).map(([code, label]) => [code, `${label} (HS ${code})`]),
+  product: Object.entries(window.productLabels).map(([code, label]) => [code, `${label}`]),
   reporter: Object.entries(comext.reporters), partner: Object.entries(comext.partners),
   flow: Object.entries(comext.flows), year: [2021,2022,2023,2024,2025].map(year => [year, year])
 };

@@ -7,7 +7,7 @@ const markets = [...baseMarkets.map(row=>({
   ...row,
   geo: row.zone==="Monde et destinations" ? "Suisse" : row.geo,
   series: row.zone==="Monde et destinations" ? row.series+" → "+row.geo :
-    row.series.replace(/.* · HS (7113|9101|9102)$/,(_,code)=>window.reperes.products[code]+" (HS "+code+")")
+    row.series.replace(/.* · HS (7113|9101|9102)$/,(_,code)=>window.productLabels[code]).replace(/Commerce spécialisé · NAF (47\.77Z|47\.75Z|47\.71Z|47\.72B)/,(_,code)=>({"47.77Z":"Bijouteries et horlogeries","47.75Z":"Parfumeries et beauté","47.71Z":"Magasins de vêtements","47.72B":"Maroquinerie et articles de voyage"})[code])
 })), ...window.reperes.markets];
 const byId = id => document.getElementById(id);
 const clean = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -45,7 +45,7 @@ function spark(values,labels,unit) {
   const min=Math.min(...amplitudes), max=Math.max(...amplitudes), pad=(max-min || 1)*.08;
   const points=amplitudes.map((v,i)=>[20+i*560/Math.max(1,amplitudes.length-1),128-(v-min+pad)*108/(max-min+2*pad)]);
   const summary=i=>labels[i]+" · "+number(amplitudes[i])+" "+unit;
-  return '<div class="interactive-chart" tabindex="0" aria-label="Graphique, utiliser les flèches gauche et droite pour parcourir les valeurs"><svg class="trend" viewBox="0 0 600 150" aria-hidden="true"><path d="M20 128H580" fill="none" stroke="#d1d6e1"/><polyline fill="none" stroke="#254dcc" stroke-width="3" vector-effect="non-scaling-stroke" points="'+points.map(p=>p.join(",")).join(" ")+'"/>'+
+  return '<div class="interactive-chart" tabindex="0" aria-label="Graphique, utiliser les flèches gauche et droite pour parcourir les valeurs"><svg class="trend" viewBox="0 0 600 150" aria-hidden="true"><path class="axis" d="M20 128H580" fill="none" stroke="#d1d6e1"/><polyline class="curve" fill="none" stroke="#254dcc" stroke-width="3" vector-effect="non-scaling-stroke" points="'+points.map(p=>p.join(",")).join(" ")+'"/>'+
     points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" class="plot-point" data-point="'+i+'"><title>'+esc(summary(i))+'</title></circle>').join("")+'</svg><p class="chart-reading" role="status">'+esc(summary(0))+'</p></div>';
 }
 function listenChart(container,labels,values,unit) {
@@ -86,6 +86,7 @@ function initMarket() {
     if(!m) {
       const alternatives=unique(markets.filter(m=>m.geo===byId("zone").value).map(m=>m.category));
       output.innerHTML="<p>Aucune série vérifiée pour cette combinaison.</p><p>Catégories disponibles pour ce périmètre : "+esc(alternatives.join(", "))+".</p>";
+      window.revealResult(output);
       return;
     }
     const calendar=m.values[0][0].length===2;
@@ -94,18 +95,20 @@ function initMarket() {
     const latest=calendar?m.values.reduce((a,b)=>a[1]>b[1]?a:b):m.values.at(-1);
     const low=calendar?m.values.reduce((a,b)=>a[1]<b[1]?a:b):null;
     const unit=unitLabel(m.unit);
-    output.innerHTML='<p class="eyebrow">'+esc(m.geo)+' · '+esc(m.series)+'</p><h3>'+esc(m.measure)+'</h3>'+
-      '<p class="reading"><strong>'+number(latest[1])+' '+esc(unit)+'</strong> <span>'+esc(label(latest[0]))+(calendar?" · mois le plus haut du profil":" · dernière observation affichée")+'</span></p>'+
+    output.innerHTML='<div class="exposure"><div><p class="eyebrow">'+esc(m.geo)+' · '+esc(m.series)+'</p><h3>'+esc(m.measure)+'</h3></div>'+
+      '<p class="reading"><strong>'+number(latest[1])+' '+esc(unit)+'</strong> <span>'+esc(label(latest[0]))+(calendar?" · mois le plus haut du profil":" · dernière observation affichée")+'</span></p></div>'+
       (low?'<p>Mois le plus bas : '+esc(label(low[0]))+' · '+number(low[1])+' '+esc(unit)+'.</p>':'')+
-      '<p class="note">'+esc(m.note)+'</p><button id="view-toggle" type="button" aria-pressed="false">Afficher le tableau</button>'+
+      '<div class="market-tools"><button id="view-toggle" type="button" aria-pressed="false">Afficher le tableau</button> '+external(m.source,'Source')+' <a href="'+esc(m.link)+'">Données</a></div>'+
       '<div id="graph-view">'+spark(m.values,labels,unit)+'</div>'+
       '<div id="table-view" hidden>'+table(["Période",unit],m.values.map(([p,v])=>[label(p),number(v)]),"Valeurs de la série")+'</div>'+
-      '<p>'+external(m.source)+' · <a href="'+esc(m.link)+'">Étude ou données</a></p>';
+      '<details><summary>Unité et périmètre</summary><p>'+esc(m.note)+'</p></details>';
+    window.revealResult(output);
     byId("view-toggle").onclick=()=>{
       const showTable=byId("table-view").hidden;
       byId("table-view").hidden=!showTable;byId("graph-view").hidden=showTable;
       byId("view-toggle").setAttribute("aria-pressed",showTable);
       byId("view-toggle").textContent=showTable?"Afficher le graphique":"Afficher le tableau";
+      window.revealResult(byId(showTable?"table-view":"graph-view"));
     };
     listenChart(output,labels,m.values,unit);
   }
@@ -120,7 +123,7 @@ function initMarket() {
     if(filters) {byId("category").value=filters[0];byId("zone").value=filters[1];}
     render();
     if(filters?.[2]) {
-      const option=[...byId("series").options].find(o=>o.value.includes(filters[2]));
+      const option=[...byId("series").options].find(o=>o.value===window.productLabels[filters[2]]);
       if(option){byId("series").value=option.value;render();}
     }
   }
@@ -201,17 +204,27 @@ function initComparison() {
     bucket.push({...r,complete:true,note:r.note||"Euros courants, période civile publiée.",kind:r.kind||(r.type==="groups"?"Chiffre d’affaires consolidé":"Chiffre d’affaires de marque")});
   }
   const periodKey=r=>r.start+"|"+r.end;
+  const todayParts=Object.fromEntries(new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(({type,value})=>[type,value]));
+  const today=todayParts.year+"-"+todayParts.month+"-"+todayParts.day;
+  const isCivil=r=>r.grain==="annee"&&r.start===r.end.slice(0,4)+"-01-01"&&r.end.endsWith("-12-31");
+  const metricMatches=(r,metric)=>metric==="retail"?r.kind==="Ventes nettes au détail de marque":r.kind!=="Ventes nettes au détail de marque";
   function updatePeriods() {
     const metric=byId("metric").value, trade=metric==="trade";
     byId("entity-picks").hidden=trade;byId("period").disabled=trade;byId("grain").disabled=trade;
     byId("compare-query").disabled=trade;
     byId("period-help").textContent=trade?"Les flux concernent des déclarants et produits, sans ventilation par groupe ou marque.":
-      "Les dates indiquent les mois couverts. Un exercice fiscal peut suivre d’autres dates que l’année civile. Aucun montant d’entreprise par mois, semaine ou début/fin de mois n’est estimé.";
+      "Année civile : janvier à décembre. Les exercices décalés restent dans les fiches. La date observée dépend de chaque publication. Les données mensuelles ou hebdomadaires des entreprises sont indisponibles ici.";
     if(trade){renderResults();return;}
-    const grain=select("grain",metric==="season"?[["trimestre","Trimestre civil"]]:metric==="retail"?[["cumul","Cumul depuis janvier"]]:[["annee","Année ou exercice"],["trimestre","Trimestre civil"],["cumul","Cumul depuis janvier"]]);
-    const periods=[...new Map([...allRows.values()].flat().filter(r=>r.grain===grain&&(metric!=="season"||r.share!=null)&&(metric!=="retail"||r.kind==="Ventes nettes au détail de marque")).map(r=>[periodKey(r),r])).values()]
-      .sort((a,b)=>b.end.localeCompare(a.end)||b.start.localeCompare(a.start));
-    select("period",periods.map(r=>[periodKey(r),periodLabel(r.start,r.end)]),grain==="annee"?"2025-01-01|2025-12-31":undefined);
+    const grain=select("grain",metric==="season"?[["trimestre","Trimestre civil"]]:metric==="retail"?[["cumul","Cumul depuis janvier"]]:[["annee","Année civile"],["trimestre","Trimestre civil"],["cumul","Cumul depuis janvier"]]);
+    const rows=[...allRows.values()].flat();
+    if(grain==="annee") {
+      const years=unique([todayParts.year,...rows.filter(r=>isCivil(r)&&r.complete&&r.end<=today).map(r=>r.end.slice(0,4))]).sort().reverse();
+      select("period",years.map(year=>["year:"+year,periodLabel(year+"-01-01",year===todayParts.year?today:year+"-12-31")]));
+    } else {
+      const periods=[...new Map(rows.filter(r=>r.grain===grain&&metricMatches(r,metric)&&(metric!=="season"||r.share!=null)).map(r=>[periodKey(r),r])).values()]
+        .sort((a,b)=>b.end.localeCompare(a.end)||b.start.localeCompare(a.start));
+      select("period",periods.map(r=>[periodKey(r),periodLabel(r.start,r.end)]));
+    }
     renderResults();
   }
   const query=byId("compare-query");
@@ -225,25 +238,35 @@ function initComparison() {
     const included=all.filter(i=>selected.has(i.key));
     const compatible=new Map(), excluded=[];
     for(const item of included) {
-      const options=allRows.get(item.key).filter(r=>r.grain===byId("grain").value&&periodKey(r)===byId("period").value);
-      const row=options.find(r=>metric==="retail"?r.kind==="Ventes nettes au détail de marque":r.kind!=="Ventes nettes au détail de marque");
+      const itemRows=allRows.get(item.key);
+      const period=byId("period").value;
+      const year=period.startsWith("year:")?period.slice(5):"";
+      const options=itemRows.filter(r=>{
+        if(!metricMatches(r,metric))return false;
+        if(!year)return r.grain===byId("grain").value&&periodKey(r)===period;
+        if(year!==todayParts.year)return isCivil(r)&&r.end.startsWith(year+"-");
+        return (isCivil(r)||r.grain==="cumul"||r.grain==="trimestre")&&r.start===year+"-01-01"&&r.end<=today;
+      });
+      const row=options.sort((a,b)=>b.end.localeCompare(a.end))[0];
+      const fiscal=year&&itemRows.some(r=>r.grain==="annee"&&!isCivil(r)&&r.end.startsWith(year+"-"));
       if(!row || !row.complete || (metric==="season"&&row.share==null) || !row.start) {
-        excluded.push([item,row&&!row.complete?"Période couverte seulement en partie.":row&&!row.start?"Date de début fiscal non harmonisée.":allRows.get(item.key).length?"Aucun chiffre compatible pour cette période et cette mesure.":"Aucun chiffre individuel retenu."]);
+        excluded.push([item,row&&!row.complete?"Période couverte seulement en partie.":fiscal?"Exercice fiscal décalé · voir la fiche.":itemRows.length?"Donnée indisponible sur ces dates.":"Aucun chiffre individuel retenu."]);
         continue;
       }
-      const key=metric==="season"?"Part du trimestre dans les ventes de son année civile · %":row.kind+" · "+unitLabel(row.unit);
+      const key=metric==="season"?"Part du trimestre dans les ventes de son année civile · %":row.kind+" · "+unitLabel(row.unit)+(year===todayParts.year?" · "+periodLabel(row.start,row.end):"");
       if(!compatible.has(key)) compatible.set(key,[]);
       compatible.get(key).push({item,row});
     }
     byId("chosen").textContent=included.length+" entités sélectionnées";
     byId("comparison").innerHTML=(!included.length?"<p>Sélectionnez au moins deux entités pour commencer.</p>":"")+
-      (compatible.size>1?"<p>Les montants sont présentés dans des tableaux distincts selon la devise et le niveau de consolidation. Les chiffres d’un groupe peuvent inclure ceux d’une marque sélectionnée.</p>":"")+
+      (compatible.size>1?"<p>Tableaux séparés par période, devise ou périmètre.</p>":"")+
       [...compatible].map(([key,items])=>{
         const value=row=>metric==="season"?row.share:row.value;
         const sorted=items.sort((a,b)=>value(b.row)-value(a.row));
         return '<section><h2>'+esc(key)+'</h2>'+(items.length<2?"<p>Une seule observation compatible pour cette sélection.</p>":"")+
-          table(["Entité","Montant","Périmètre","Source"],sorted.map(({item,row})=>[item.name,number(value(row)),esc(row.note),external(row.source)]),key)+'</section>';
+          table(["Entité","Montant","Fin observée","Source"],sorted.map(({item,row})=>[item.name,number(value(row)),date(row.end),external(row.source,"Publication")+'<details class="row-scope"><summary>Périmètre</summary><p>'+esc(row.note)+'</p></details>']),key)+'</section>';
       }).join("")+(excluded.length?'<section><h2>Observations écartées</h2><ul>'+excluded.map(([item,reason])=>'<li>'+entityLink(item,item.type)+' · '+esc(reason)+'</li>').join("")+'</ul></section>':"");
+    window.revealResult(byId("comparison"));
   }
   function renderPicks() {
     const sorted=all.slice().sort((a,b)=>Number(selected.has(b.key))-Number(selected.has(a.key)) || Number(Boolean(b.rows.length))-Number(Boolean(a.rows.length)) || a.name.localeCompare(b.name,"fr"));

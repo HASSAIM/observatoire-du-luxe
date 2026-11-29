@@ -66,7 +66,7 @@ function renderCatalogue() {
   }
   const code=terms.find(t=>Object.hasOwn(window.reperes.products,t));
   if(code&&!topic.value&&!resource.value&&!/consommation|semaine/.test(phrase)) {
-    answer.innerHTML='<article class="panel"><h2>'+window.reperes.products[code]+'</h2><p>Position HS '+code+'. Comext mesure la valeur déclarée des flux, qui peuvent comprendre des réexportations.</p><p><a href="ETUDES-MARCHE.html#douanes">Flux par pays et année</a> · <a href="data/douanes-comext.csv" download>Données</a> · <a href="'+window.reperes.nomenclature+'">Nomenclature officielle</a></p></article>';
+    answer.innerHTML='<article class="panel"><h2>'+window.productLabels[code]+'</h2><details><summary>Périmètre douanier</summary><p>'+window.reperes.products[code]+'. Les flux peuvent comprendre des réexportations.</p></details><p><a href="ETUDES-MARCHE.html#douanes">Flux par pays et année</a> · <a href="data/douanes-comext.csv" download>Données</a> · <a href="'+window.reperes.nomenclature+'">Nomenclature officielle</a></p></article>';
   }
   const visible=catalogue.map(row=>{
     if((topic.value && row[2]!==topic.value)||(resource.value&&!rules[resource.value](row))) return null;
@@ -84,6 +84,7 @@ function renderCatalogue() {
     if(words.length&&covered<Math.max(1,Math.ceil(words.length*.6))) return null;
     return {row,score:rank.reduce((a,b)=>a+b,0)+(phrase&&name.includes(phrase)?12:0)};
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
+  if(phrase&&answer.innerHTML)window.revealResult(answer);
   count.textContent=visible.length===1?"1 document associé":visible.length?visible.length+" documents associés":"";
   results.innerHTML=visible.map(({row:[id,title,category,coverage,description,view,download,source]})=>'<article id="'+id+'"><p class="eyebrow">'+category+'</p><h2>'+title+'</h2><p><strong>'+coverage+'</strong></p><p>'+description+'</p><p class="catalogue-links">'+
     [view&&'<a href="'+view+'">Étude ou tableau</a>',download&&'<a href="'+download+'" download>CSV</a>',source&&'<a href="'+source+'">'+sourcesLabel(source)+'</a>','<a href="#'+id+'">Lien direct</a>'].filter(Boolean).join(" · ")+'</p></article>').join("") ||
