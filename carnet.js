@@ -72,6 +72,14 @@
     btn.addEventListener("click",()=>tryAction(action));
     return btn;
   }
+  function downloadEntries(entries,name){
+    const blob=new Blob([JSON.stringify({format:"orvance-carnet-1",entries},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const download=link("",url);
+    download.download=name;
+    download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
   function card(entry){
     const article=text("article");
     article.className="panel carnet-card";
@@ -104,7 +112,8 @@
       status.textContent="Titre et note enregistrés.";
     });
     editor.append(titleLabel,noteLabel,save);
-    article.append(mark,remove,editor,displayResult(entry));
+    const archive=button("Exporter cette analyse",()=>downloadEntries([entry],"orvance-analyse-"+entry.version.slice(0,12)+".json"));
+    article.append(mark,remove,archive,editor,displayResult(entry));
     return article;
   }
   const normalize=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
@@ -131,14 +140,7 @@
     render();
     query.focus();
   }));
-  byId("carnet-export").addEventListener("click",()=>tryAction(()=>{
-    const blob=new Blob([JSON.stringify({format:"orvance-carnet-1",entries:storage.read()},null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const download=link("",url);
-    download.download="orvance-carnet.json";
-    download.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }));
+  byId("carnet-export").addEventListener("click",()=>tryAction(()=>downloadEntries(storage.read(),"orvance-carnet.json")));
   byId("carnet-import").addEventListener("change",async event=>{
     const file=event.target.files[0];
     if(!file)return;

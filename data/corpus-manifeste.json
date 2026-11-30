@@ -48,7 +48,7 @@
       "lignes": 135,
       "sha256": "59aabc10c168d6c989b034da8bf45f34ff4c1f239503ae3567672c4ab552dd94",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": []
     },
@@ -312,16 +312,20 @@
     },
     {
       "fichier": "groupes-2026-neuf-mois.csv",
-      "lignes": 8,
-      "sha256": "e1720a8112037d9aafd0d641f657237d1e8c660182b251e39004ce48b10ca3e2",
+      "lignes": 12,
+      "sha256": "e8ebe6f93bbc8e65c86cc80fc3e579dcc7dc60d683394d3427ae4fdeff56d31c",
       "controle_doublons": null,
-      "modifie_depuis_reference": false,
+      "modifie_depuis_reference": true,
       "dates_source_publiees": [],
       "sources": [
         "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-10/1792602512/hermes_20261022_revenue_q3_en.pdf",
+        "https://group.ferragamo.com/resource/blob/1248362/320659688b6620fd3f9165d6dbc76e81/2026-10-20-press-release-9m-2026-data.pdf",
+        "https://investor.brunellocucinelli.com/yep-content/media/The_Board_of_Directors_examines_Sales_Result_at_30_September_2026.pdf",
         "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Financial_Document_975124ec5f.pdf",
         "https://www.kering.com/en/news/revenue-for-the-3rd-quarter-of-2026/",
-        "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026"
+        "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt6c4abb44a100eb8e/6ad8dfaab86e4454136a6ed7/Moncler-Group-Comunicato-Stampa-9M-2026.pdf",
+        "https://www.pradagroup.com/en/news-media/press-releases-documents/2026/26-10-22-pradagroup-9m-revenue.html"
       ]
     },
     {
