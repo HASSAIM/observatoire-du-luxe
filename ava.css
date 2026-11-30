@@ -11,3 +11,9 @@
 #orvance-ai-report section{margin-block:1.2rem}
 .ava .trend{max-width:100%;background:#101013}
 .primary-nav a[href="AVA.html"]{font-weight:750;color:#f4a6df}
+
+#ava-filters{margin-block:.8rem 1rem}
+#ava-filters summary{cursor:pointer}
+#ava-filters fieldset{margin:.75rem 0;border:1px solid #55505c;border-radius:.5rem}
+#ava-filters fieldset label{display:inline-flex;align-items:center;gap:.25rem;margin-inline-end:.9rem}
+#ava-filters input[type="number"]{width:7rem;margin:.25rem 0 .6rem}

@@ -1,0 +1,500 @@
+{
+  "date_controle": "2026-11-30",
+  "reference": "Version AVA précédente",
+  "jeux": [
+    {
+      "fichier": "burberry-retail-trimestriel.csv",
+      "lignes": 8,
+      "sha256": "816c6c75440d937920017ddd439f33bf467a81129594631355816c5a5c464d4f",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.burberryplc.com/content/dam/burberryplc/corporate/documents/investors/results-reports/2025/interims-november-2025/Burberry%20FY26%20Interim%20Results%20Press%20Release%20November%202025.pdf.downloadasset.pdf",
+        "https://www.burberryplc.com/investors/financial-performance-kpis",
+        "https://www.burberryplc.com/news/financial/2025/first-quarter-trading-update",
+        "https://www.burberryplc.com/news/financial/2026/third-quarter-trading-update"
+      ]
+    },
+    {
+      "fichier": "calendrier.csv",
+      "lignes": 8,
+      "sha256": "44c628322ddfea9adaf44197219764dc5a13593f08f23c07fbe4f471e2b549c2",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://website-preview.watchesandwonders.com/fr/geneva-2024/practical-info",
+        "https://www.economie.gouv.fr/actualites/particuliers-et-professionnels-ce-qui-change-en-juillet-2025",
+        "https://www.fhcm.paris/en/node/3536",
+        "https://www.fhcm.paris/fr/node/6309",
+        "https://www.fhcm.paris/sites/default/files/w/files/official-calendar-haute-couture-week-fall-winter-2025-2026.pdf.pdf",
+        "https://www.olympics.com/ioc/news/paris-2024-the-stage-is-set-for-sport-and-the-celebration-of-olympism",
+        "https://www.service-public.gouv.fr/particuliers/actualites/A17430?lang=en",
+        "https://www.watchesandwonders.com/content/dam/waw/en/media-center/mc-geneva-2025/2025-04-07/pdf/WWG2025_Press-Release_07.04.2025_EN_Final.pdf"
+      ]
+    },
+    {
+      "fichier": "classement-2022-2025.csv",
+      "lignes": 48,
+      "sha256": "c228ed70b95a740a5675893cd8218061827bf95b9693a772170f7b6b358439bd",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "cucinelli-regions.csv",
+      "lignes": 3,
+      "sha256": "cad07626def4f57e1eb8e2be18d8afff5696a7a2444d664add2579cefa2db9bb",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://investor.brunellocucinelli.com/en/financials/financial-highlights"
+      ]
+    },
+    {
+      "fichier": "divisions-trimestrielles.csv",
+      "lignes": 80,
+      "sha256": "cb1f1a037c265db0f01dd95b7688a5cae04fce4f15903f661e68e5451ff09744",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.lvmh.com/en/publications/lvmh-achieves-a-solid-performance-despite-an-unfavorable-global-economic-environment",
+        "https://www.lvmh.com/en/publications/new-records-for-lvmh-in-2021",
+        "https://www.lvmh.com/en/publications/solid-performance-in-a-disrupted-global-economic-and-geopolitical-environment",
+        "https://www.lvmh.com/publications/2023-new-record-year-for-lvmh"
+      ]
+    },
+    {
+      "fichier": "douanes-2026-cumul.csv",
+      "lignes": 9,
+      "sha256": "31608ea8e853e568cbb5a19ac4e8b0bd2da86354e3d6a5872d26b136c504ebd7",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV"
+      ]
+    },
+    {
+      "fichier": "douanes-comext.csv",
+      "lignes": 5838,
+      "sha256": "fcc149e18de572f7361f84335d4cb7a8db95988f7df712dd60c154e7fd4fe41d",
+      "controle_doublons": [
+        "frequence",
+        "declarant",
+        "partenaire",
+        "hs4",
+        "flux",
+        "periode"
+      ],
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [
+        "13/11/26 11:00:00"
+      ],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.FR+IT+DE.WORLD+US+CH+CN+HK.7113+9101+9102.1+2.VALUE_IN_EUROS?startPeriod=2021&endPeriod=2025&format=SDMX-CSV",
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD+US+CH+CN+HK.7113+9101+9102.1+2.VALUE_IN_EUROS?startPeriod=2021-01&endPeriod=2025-12&format=SDMX-CSV"
+      ]
+    },
+    {
+      "fichier": "douanes-comparaison.csv",
+      "lignes": 45,
+      "sha256": "c209e847ca58ca09843017bd7d298ad23d4d2211789c7da6f10f9d772e5b22f5",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "douanes-concentration.csv",
+      "lignes": 90,
+      "sha256": "7616be2b29eae4b51da009008d566d158b068aaf37e7bdf35c1ba445acc22c04",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.FR+IT+DE.WORLD+US+CH+CN+HK+GB+AE+JP+SG+DE+IT+FR+ES.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2021&endPeriod=2025&format=SDMX-CSV"
+      ]
+    },
+    {
+      "fichier": "douanes-controle.csv",
+      "lignes": 450,
+      "sha256": "76dcc668b0b36e554d30c121553c0ce5589c94ea857d2da2adfb52658eb8c07f",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "douanes-destinations.csv",
+      "lignes": 675,
+      "sha256": "b1c0ec0f1ef2f68cc1832326ad362e7d1c3864af940e39c638dc3b760b0372e7",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.FR+IT+DE.WORLD+US+CH+CN+HK+GB+AE+JP+SG+DE+IT+FR+ES.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2021&endPeriod=2025&format=SDMX-CSV"
+      ]
+    },
+    {
+      "fichier": "etude-europe-ecarts.csv",
+      "lignes": 56,
+      "sha256": "43f625c242682ee503b80fe4e5322460cd6b163a8c5229ed0d86e765aa046df7",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01"
+      ]
+    },
+    {
+      "fichier": "etude-panel-marges.csv",
+      "lignes": 8,
+      "sha256": "e5a3643524bfc967daf6f25c7004bc33eb6b139dd9b77ea96d2c7e335277bd41",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "etude-variation-marge.csv",
+      "lignes": 3,
+      "sha256": "6ebc44de0c7462e5f90b7d0c93f4b153f72a3cdac7eb21e843270a43971c8dcd",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "europe-2026-calendrier.csv",
+      "lignes": 126,
+      "sha256": "8de5396c1dbe8cb0b5cc1e3ec4bc40a376976d3cf9bc47426eb9d1094c34553d",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=CA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2025-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=CA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2025-01"
+      ]
+    },
+    {
+      "fichier": "europe-2026-cumuls.csv",
+      "lignes": 126,
+      "sha256": "5d1b9880daf95bea8e1ac8034825829a07ae82d5eb9698360af80437dea105d5",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01"
+      ]
+    },
+    {
+      "fichier": "europe-2026-mois.csv",
+      "lignes": 126,
+      "sha256": "3b989a49a736a67bf5ab7b383f981aff92ae530546d84b8948b39aa594889909",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01"
+      ]
+    },
+    {
+      "fichier": "europe-profils-mensuels.csv",
+      "lignes": 504,
+      "sha256": "d77b824fca8bed112d9ce3fabe89e0300f43d416bb7247b02a430a57e0097ade",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01"
+      ]
+    },
+    {
+      "fichier": "europe-ue27-mensuel.csv",
+      "lignes": 282,
+      "sha256": "2abc7778bec7b7da71cab79d03d58baccde13f2907138289b98d05d2dc929dd8",
+      "controle_doublons": [
+        "code",
+        "geo",
+        "ajustement",
+        "mois"
+      ],
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://doi.org/10.2908/sts_trtu_m"
+      ]
+    },
+    {
+      "fichier": "evenements-comparaison.csv",
+      "lignes": 104,
+      "sha256": "91b049f14baf2680045c77cf63cdb99e6f31d04c2e91810186b611d2ef02be59",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "exports-horlogers-fh.csv",
+      "lignes": 352,
+      "sha256": "e60283475b75311e0ef1cd141eee024aef20eba1cb922687c3c72832fc7d5f85",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://extranet.fhs.swiss/eng/statistics/pdf/histo_marches_261010_a.pdf"
+      ]
+    },
+    {
+      "fichier": "finance-annuelle.csv",
+      "lignes": 48,
+      "sha256": "2341432c8b8bf2748837d02b8925aa425f6b46273c1336e895bcb4cd489e246e",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2024-02/1707422069/hermes_20240209_pr_2023fullyearresults_va.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-02/1770842738/hermes_20260212_pr_2025fullyearresults_va.pdf",
+        "https://group.ferragamo.com/resource/blob/1194182/68905c08f606f1cdd488957b3275cca2/ferragamo-annual-report-engl-25-data.pdf",
+        "https://investor.brunellocucinelli.com/yep-content/media/Presentazione_risultati_FY_2024.pdf",
+        "https://investor.brunellocucinelli.com/yep-content/media/Presentazione_risultati_FY_2025.pdf",
+        "https://www.burberryplc.com/news/financial/2026/preliminary-results-for-52-weeks-ended-28-march-2026",
+        "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Financial_Document_975124ec5f.pdf",
+        "https://www.lvmh.com/investors/key-figures",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt7225422691647ebd/69973d43b2ce65b7c8546796/Moncler-Group-FY-2025-Financial-Results-Presentation.pdf",
+        "https://www.monclergroup.com/wp-content/uploads/dw.php?f=2025%2F02%2Fmoncler-group-fy-2024-financial-results-presentation.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/FY-2025/Prada-Group-FY25-PR.pdf",
+        "https://www.richemont.com/media/ovfnkffy/ad-hoc-announcement-pursuant-to-art-53-lr-fy26-annual-results-en.pdf",
+        "https://www.richemont.com/media/q2ugvbo1/ad-hoc-announcement-pursuant-to-art-53-lr-fy25-annual-results-en.pdf",
+        "https://www.swatchgroup.com/en/services/archive/2025/key-figures-2024",
+        "https://www.swatchgroup.com/en/services/archive/2026/key-figures-2025"
+      ]
+    },
+    {
+      "fichier": "finance-ponderation.csv",
+      "lignes": 2,
+      "sha256": "41eb549f37fc8a453a462b00dacddeeffaaf251939557d5b68a0bb40848c2216",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "groupes-2026-neuf-mois.csv",
+      "lignes": 8,
+      "sha256": "e1720a8112037d9aafd0d641f657237d1e8c660182b251e39004ce48b10ca3e2",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-10/1792602512/hermes_20261022_revenue_q3_en.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Financial_Document_975124ec5f.pdf",
+        "https://www.kering.com/en/news/revenue-for-the-3rd-quarter-of-2026/",
+        "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026"
+      ]
+    },
+    {
+      "fichier": "groupes-semestriels.csv",
+      "lignes": 3,
+      "sha256": "ae97ada6e91bf7b98c7ef1d9e437ed69767d73d4a796f98ee77d7b42987e4df6",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://acquia-prod.swatchgroup.com/en/services/archive/2023/half-year-report-2023",
+        "https://acquia-prod.swatchgroup.com/en/services/archive/2024/swatch-group-key-figures-2023",
+        "https://www.swatchgroup.com/en/services/archive/2024/half-year-report-2024",
+        "https://www.swatchgroup.com/en/services/archive/2025/half-year-report-2025",
+        "https://www.swatchgroup.com/en/services/archive/2025/key-figures-2024",
+        "https://www.swatchgroup.com/en/services/archive/2026/key-figures-2025"
+      ]
+    },
+    {
+      "fichier": "groupes-trimestriels.csv",
+      "lignes": 108,
+      "sha256": "616c5434164e02535b77fbdd4f53c125a603d8cffceaf1de7cbd7b8110ffa337",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2021-09/1632727695/hermes_20210730_communiqueea_en.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2021-10/1634745808/cp-ca-q32021-va-vdef.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2022-02/1645172680/hermes_20220218_resultats2021_cp_vanglaise.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2023-02/1676575550/hermes_20230217_pr_2022fullyearresults_va.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2024-02/1707422069/hermes_20240209_pr_2023fullyearresults_va.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2025-02/1739475049/hermes_20250214_pr_2024fullyearresults_va.pdf",
+        "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-02/1770842738/hermes_20260212_pr_2025fullyearresults_va.pdf",
+        "https://group.ferragamo.com/resource/blob/1079218/39a9e8cf04fb47f818e9a605b0c768c8/01-2025-05-14-press-release-1q-2025-data.pdf",
+        "https://group.ferragamo.com/resource/blob/1096648/f9ce3cb75c21002bb59a92962b507b6e/2025-07-31-press-release-1h-2025-data.pdf",
+        "https://group.ferragamo.com/resource/blob/1194182/68905c08f606f1cdd488957b3275cca2/ferragamo-annual-report-engl-25-data.pdf",
+        "https://www.kering.com/api/download-file/?path=KERING_DF_2022_US_36f9616988.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_2024_Financial_Document_885917e81b.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_Resultats_2025_Document_financier_a489aea4b4.pdf",
+        "https://www.lvmh.com/en/publications/lvmh-achieves-a-solid-performance-despite-an-unfavorable-global-economic-environment",
+        "https://www.lvmh.com/en/publications/new-records-for-lvmh-in-2021",
+        "https://www.lvmh.com/en/publications/solid-performance-in-a-disrupted-global-economic-and-geopolitical-environment",
+        "https://www.lvmh.com/publications/2023-new-record-year-for-lvmh",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt50c54ffbd05afdb0/68dd3478da9c8ceefa58fb3c/Moncler-Group-FY-2023-Financial-Results-Presentation.pdf",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt7225422691647ebd/69973d43b2ce65b7c8546796/Moncler-Group-FY-2025-Financial-Results-Presentation.pdf",
+        "https://www.monclergroup.com/wp-content/uploads/dw.php?f=2025%2F02%2Fmoncler-group-fy-2024-financial-results-presentation.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/9M-2025/Prada-Group-9M25-PR.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/FY-2025/Prada-Group-FY25-PR.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/H1-2025/Prada_Group_H125_PR.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/Q1-2025/Prada_Group_Q125_Press_release.pdf",
+        "https://www.richemont.com/media/cjcf3n3c/ad-hoc-announcement-pursuant-to-art-53-lr-fy24-annual-results-en.pdf",
+        "https://www.richemont.com/media/iwel3kkl/2023-05-12-en.pdf",
+        "https://www.richemont.com/media/ljtfis42/ad-hoc-announcement-pursuant-to-art-53-lr-fy26-q3-sales-en.pdf",
+        "https://www.richemont.com/media/q2ugvbo1/ad-hoc-announcement-pursuant-to-art-53-lr-fy25-annual-results-en.pdf",
+        "https://www.richemont.com/news-media/press-releases-news/richemont-posts-solid-start-to-the-year-for-its-first-quarter-ended-30-june-2025/"
+      ]
+    },
+    {
+      "fichier": "insee-mensuel.csv",
+      "lignes": 1332,
+      "sha256": "3b1663e87570fe550361dd6bace900eebba688fd8e00f2b7cfa5d439570764c4",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010770383",
+        "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010770716",
+        "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010770751",
+        "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010770846"
+      ]
+    },
+    {
+      "fichier": "international-annuel.csv",
+      "lignes": 325,
+      "sha256": "1e143632d147e62dbfa9421b873036c323ec7e7389d31d24c6996176f4386286",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NF_CLTH&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://fred.stlouisfed.org/series/JPNSLRTTO02IXOBM",
+        "https://fred.stlouisfed.org/series/MRTSSM4481USN",
+        "https://fred.stlouisfed.org/series/MRTSSM44831USN"
+      ]
+    },
+    {
+      "fichier": "international-couverture.csv",
+      "lignes": 52,
+      "sha256": "7dc6e257b55963d437b39430ec343d6b2dcb25a9ba888258874512a323682771",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [
+        "2026-11-25T11:00:00+0100"
+      ],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G4771&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G4772&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G4775&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G4777&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NF_CLTH&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://fred.stlouisfed.org/series/JPNSLRTTO02IXOBM",
+        "https://fred.stlouisfed.org/series/MRTSSM4481USN",
+        "https://fred.stlouisfed.org/series/MRTSSM44831USN"
+      ]
+    },
+    {
+      "fichier": "international-mensuel.csv",
+      "lignes": 4060,
+      "sha256": "f92897a39a653f2d50e9d35c12ea4c6ac9a6c66755c361d4e5abc2f77bcdb840",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NFOOD_X_G473&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&indic_bt=VOL_SLS&s_adj=NSA&unit=I21&nace_r2=G47_NF_CLTH&geo=FR&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=AT&sinceTimePeriod=2015-01",
+        "https://fred.stlouisfed.org/series/JPNSLRTTO02IXOBM",
+        "https://fred.stlouisfed.org/series/MRTSSM4481USN",
+        "https://fred.stlouisfed.org/series/MRTSSM44831USN"
+      ]
+    },
+    {
+      "fichier": "lvmh-contributions.csv",
+      "lignes": 14,
+      "sha256": "8f5a1e996358aef88426d16f81e1516bf0afe056a9012181fa2e906e9afa2b2c",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "lignes": 17,
+      "sha256": "a498d0cdd790b66928642096e21cc2584aa99b11dc16fa050cf26ab679fb9142",
+      "controle_doublons": [
+        "marque",
+        "cloture",
+        "perimetre"
+      ],
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt045d4d3f55ee3c5a/69c41c93fc5d0628f24862ef/Moncler-Group-Annual-Report-2025.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2026/inglese/e_Annual_Report_2025.pdf"
+      ]
+    },
+    {
+      "fichier": "moncler-groupe-marques-periodes.csv",
+      "lignes": 24,
+      "sha256": "ae208cb01c628bc3048335706e946e864d4f4290756d21a549edbe44625e25b9",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt1947ed8727089d53/6ad8de2f7632aa4f79881804/Moncler-Group-9M-2026-Interim-Management-Statement-Presentation.pdf"
+      ]
+    },
+    {
+      "fichier": "monde-habillement.csv",
+      "lignes": 2,
+      "sha256": "e4d0eb94e077f6656934a35f810766585c00f0a3c1e5dc558fbe125fd5b5206c",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.wto.org/english/res_e/booksp_e/trade_outlook25_e.pdf#page=8"
+      ]
+    },
+    {
+      "fichier": "previsions-retrospectives.csv",
+      "lignes": 228,
+      "sha256": "c126177aef3f6276cd3b422a0b09a37741fc377d11a40d9e61430341c229bf19",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
+      "fichier": "societes-chanel-prada.csv",
+      "lignes": 17,
+      "sha256": "ebfa9ffced408662712d21b15ee9c8ef424142b4605fe315425ea52897672e33",
+      "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.chanel.com/puls-img/1779117970551-fy25-results-press-release-fr-final.pdf",
+        "https://www.pradagroup.com/en/investors/investor-relations.html",
+        "https://www.pradagroup.com/en/news-media/press-releases-documents/2026/26-10-22-pradagroup-9m-revenue.html"
+      ]
+    }
+  ]
+}

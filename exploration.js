@@ -153,14 +153,23 @@ function initEntities(type) {
     const parent=groups.find(g=>g.id===clean(item.group||"").replaceAll(" ","-"));
     const meta=item.group ? '<p>'+esc(item.category)+' · '+(parent?entityLink(parent,"groups"):esc(item.group))+' · '+external(item.source,"Rattachement officiel")+'</p>' : '';
     const rows=item.rows.slice().sort((a,b)=>b.period.localeCompare(a.period));
-    const headers=["Clôture","Chiffre d’affaires","Périmètre","Source"];
+    const coverage=type==="brands"?'<p><strong>Couverture :</strong> '+(rows.length?
+      esc(unique(rows.map(r=>r.period.slice(0,4))).join(", "))+' · '+esc(unique(rows.map(r=>unitLabel(r.unit))).join(", "))+' · '+rows.length+' observation(s) annuelle(s). Ventilation par pays indisponible dans cette fiche.':
+      "Aucun chiffre annuel individuel dans le corpus.")+'</p>':"";
+    const headers=["Fin de période","Chiffre d’affaires","Périmètre","Source"];
+    if(type==="brands")headers.splice(2,0,"Variation calculée sur un an");
     if(type==="groups") headers.splice(2,0,"Marge et indicateur");
-    const values=rows.map(r=>[date(r.period),number(r.value)+" "+esc(unitLabel(r.unit)),...(type==="groups"?[number(r.margin)+" % · "+esc(r.profit)]:[]),esc(r.note),external(r.source)]);
+    const growth=r=>{
+      if(!r.period.endsWith("-12-31")||!/civil complet/i.test(r.note))return "—";
+      const prior=rows.find(p=>p.period===(Number(r.period.slice(0,4))-1)+"-12-31"&&p.unit===r.unit&&p.note===r.note&&p.source===r.source);
+      return prior?.value>0?number(100*(r.value/prior.value-1))+" %":"—";
+    };
+    const values=rows.map(r=>[date(r.period),number(r.value)+" "+esc(unitLabel(r.unit)),...(type==="groups"?[number(r.margin)+" % · "+esc(r.profit)]:[growth(r)]),esc(r.note),external(r.source)]);
     const more=publishedPeriods.filter(r=>r.type===type&&r.id===item.id);
     const details=more.length?'<h3>Trimestres et cumuls publiés</h3>'+table(["Dates","Mesure","Montant","Source"],more.map(r=>[date(r.start)+" – "+date(r.end),esc(r.kind||"Chiffre d’affaires"),number(r.value)+" "+unitLabel(r.unit),external(r.source)]),"Périodes publiées"):"";
     const divisionInfo=type==="groups"&&item.id==="lvmh"?'<h3>Activités de LVMH</h3>'+table(["Division","2025, M€","Source"],divisions.map(r=>[r.name,number(r.value),external(r.source)]),"Divisions LVMH"):"";
     const members=type==="groups"?brands.filter(b=>clean(b.group).replaceAll(" ","-")===item.id):[];
-    byId("entity-result").innerHTML='<h2>'+esc(item.name)+'</h2>'+meta+
+    byId("entity-result").innerHTML='<h2>'+esc(item.name)+'</h2>'+meta+coverage+
       (rows.length?table(headers,values,"Chiffres publiés pour "+item.name):'<p>Aucun chiffre d’affaires individuel retenu dans les publications consultées. Les totaux de groupe et de division restent sur leurs fiches.</p>')+
       details+divisionInfo+(members.length?'<h3>Marques documentées</h3><ul class="related">'+members.map(b=>'<li>'+entityLink(b,"brands")+'</li>').join("")+'</ul>':"")+
       '<p><a href="#'+item.id+'" data-entity-id="'+item.id+'">Lien direct vers cette fiche</a> · <a href="COMPARATEUR.html#'+type+':'+item.id+'">Ajouter au comparateur</a></p>';

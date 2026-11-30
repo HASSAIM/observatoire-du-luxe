@@ -105,6 +105,15 @@
       output.append(create("h3","Limites"),list);
     }
   }
+  const start=document.getElementById("ava-start");
+  const end=document.getElementById("ava-end");
+  const countries=[...document.querySelectorAll('[name="ava-country"]')];
+  const saved=new URLSearchParams(location.hash.slice(1));
+  question.value=(saved.get("q")||"").slice(0,420);
+  start.value=saved.get("debut")||"";
+  end.value=saved.get("fin")||"";
+  countries.forEach(c=>{c.checked=saved.getAll("pays").includes(c.value);});
+  if(start.value||end.value||countries.some(c=>c.checked))document.getElementById("ava-filters").open=true;
   document.querySelectorAll(".ava-examples button").forEach(example=>example.addEventListener("click",()=>{
     question.value=example.dataset.question;
     question.focus();
@@ -113,9 +122,24 @@
     event.preventDefault();
     const value=question.value.trim();
     if(value.length<4){output.textContent="Saisis une question pour lancer l’analyse.";question.focus();return;}
+    const filters={countries:countries.filter(c=>c.checked).map(c=>c.value)};
+    if(start.value||end.value){
+      if(!start.value||!end.value||Number(start.value)>Number(end.value)){
+        output.textContent="Indique deux années dans l’ordre chronologique.";
+        start.focus();
+        return;
+      }
+      filters.start=Number(start.value);
+      filters.end=Number(end.value);
+    }
+    const share=new URLSearchParams({q:value});
+    if(filters.start){share.set("debut",filters.start);share.set("fin",filters.end);}
+    filters.countries.forEach(country=>share.append("pays",country));
+    document.getElementById("ava-permalink").href="#"+share;
+    document.getElementById("ava-share").hidden=false;
     trigger.disabled=true;output.textContent="Calcul des résultats…";output.setAttribute("aria-busy","true");
     try {
-      const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:value}),signal:AbortSignal.timeout(20000)});
+      const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:value,filters}),signal:AbortSignal.timeout(20000)});
       if(!res.ok)throw new Error();
       render(await res.json());
     } catch {
