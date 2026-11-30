@@ -30,3 +30,10 @@
 .ava-plot-hit{cursor:pointer}
 
 .ava-report-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-block:.75rem}
+
+.ava-europe-examples{margin-block:1rem}
+.ava-europe-examples summary{cursor:pointer}
+.ava-display-options{display:flex;flex-wrap:wrap;gap:.4rem;margin-block:.65rem}
+.ava-display-options button[aria-pressed="true"]{border-color:#f4a6df}
+[data-ava-view="chart"]>.table-wrap,[data-ava-view="table"]>.ava-display-chart{display:none}
+#ava-copy{margin-inline:.45rem}

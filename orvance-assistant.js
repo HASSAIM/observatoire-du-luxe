@@ -43,12 +43,13 @@
     const ns="http://www.w3.org/2000/svg";
     const colors=["#f4a6df","#91c9ff","#ffb18b","#c9adff","#dbe187","#98ddd3","#fba9ac","#e8e0ff"];
     const displayed=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
-    const base=block.labels.findIndex((_,i)=>series.every(item=>item.values[i]>0));
+    const base=block.allowIndex===false?-1:block.labels.findIndex((_,i)=>series.every(item=>item.values[i]>0));
     const svg=document.createElementNS(ns,"svg");
     svg.setAttribute("viewBox","0 0 600 205");
     svg.setAttribute("class","trend");
     svg.setAttribute("aria-hidden","true");
-    const unit=create("p","Échelle : M€ courants");
+    const valueUnit=block.plotUnit||"M€ courants";
+    const unit=create("p","Échelle : "+valueUnit);
     const summary=create("p");
     summary.setAttribute("aria-live","polite");
     const controls=create("div");
@@ -60,7 +61,7 @@
       "Base commune : "+block.labels[base]+". Les ruptures de périmètre sont laissées vides en base 100.");
     note.hidden=base>=0;
     const picker=create("select");
-    const yearLabel=create("label","Année à lire ");
+    const yearLabel=create("label",block.plotUnit?"Période à lire ":"Année à lire ");
     block.labels.forEach((year,index)=>{
       const option=create("option",year);
       option.value=String(index);
@@ -121,10 +122,10 @@
       });
       summary.textContent=block.labels[selected]+" · "+series.map(item=>{
         const value=values(item)[selected];
-        return item.name+" : "+(value===null?"indisponible":displayed.format(value)+(indexed?" points":" M€"));
+        return item.name+" : "+(value===null?"indisponible":displayed.format(value)+(indexed?" points":" "+(block.plotUnit||"M€")));
       }).join(" · ");
-      unit.textContent=indexed?"Échelle : indice, "+block.labels[base]+" = 100":"Échelle : M€ courants";
-      note.hidden=!indexed&&base>=0;
+      unit.textContent=indexed?"Échelle : indice, "+block.labels[base]+" = 100":"Échelle : "+valueUnit;
+      note.hidden=block.allowIndex===false||!indexed&&base>=0;
     }
     picker.addEventListener("change",render);
     toggle.addEventListener("click",()=>{
@@ -149,6 +150,27 @@
     svg.setAttribute("viewBox","0 0 600 155");
     svg.setAttribute("class","trend");svg.setAttribute("role","img");
     svg.setAttribute("aria-label",block.title+" · "+(block.plotUnit||block.unit)+" · données exactes dans le tableau");
+    if(block.chart==="signed"){
+      const rows=block.plot.length,max=Math.max(...block.plot.map(Math.abs),0.01);
+      svg.setAttribute("viewBox","0 0 600 "+(rows*30+20));
+      const node=(tag,attrs,text)=>{
+        const element=document.createElementNS(svg.namespaceURI,tag);
+        Object.entries(attrs).forEach(([key,value])=>element.setAttribute(key,value));
+        if(text!==undefined)element.textContent=text;
+        svg.append(element);
+      };
+      node("line",{x1:350,x2:350,y1:4,y2:rows*30+10,stroke:"#ede5ef","stroke-dasharray":"3 3"});
+      const formatter=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2,signDisplay:"exceptZero"});
+      block.plot.forEach((value,index)=>{
+        const y=index*30+10, width=162*Math.abs(value)/max;
+        node("text",{x:8,y:y+13,fill:"#f5f2f6","font-size":14},block.labels[index]);
+        node("rect",{x:value>=0?350:350-width,y,width,height:17,fill:value>=0?"#91c9ff":"#f4a6df"});
+        node("text",{x:value>=0?357+width:343-width,y:y+13,fill:"#f5f2f6","font-size":13,
+          "text-anchor":value>=0?"start":"end"},formatter.format(value)+" %");
+      });
+      parent.append(svg);
+      return;
+    }
     if(block.chart==="bars") {
       const rows=block.plot.length, max=Math.max(1,...block.plot);
       svg.setAttribute("viewBox","0 0 600 "+(rows*25+12));
@@ -214,7 +236,10 @@
     for(const block of report.blocks) {
       const section=create("section");
       section.append(create("h3",block.title),create("p",block.unit));
-      drawPlot(section,block);
+      const chart=create("div");
+      chart.className="ava-display-chart";
+      drawPlot(chart,block);
+      if(chart.childElementCount)section.append(chart);
       if(block.rows.length) {
         const wrap=create("div");wrap.className="table-wrap";wrap.tabIndex=0;
         const table=create("table"),head=create("thead"),body=create("tbody");
@@ -234,6 +259,22 @@
         const download=create("button","CSV de cette analyse");download.type="button";
         download.addEventListener("click",()=>exportTable(block,download));
         section.append(wrap,download);
+        if(chart.childElementCount){
+          const switcher=create("div");
+          switcher.className="ava-display-options";
+          const choices=["Tout afficher","Graphique","Tableau"].map((label,index)=>{
+            const button=create("button",label);
+            button.type="button";
+            button.setAttribute("aria-pressed",String(index===0));
+            button.addEventListener("click",()=>{
+              section.dataset.avaView=["all","chart","table"][index];
+              choices.forEach((choice,i)=>choice.setAttribute("aria-pressed",String(i===index)));
+            });
+            switcher.append(button);
+            return button;
+          });
+          chart.before(switcher);
+        }
       }
       const links=create("p");
       addLink(links,"Analyse source",block.source.view);
@@ -317,6 +358,18 @@
     followupStatus.textContent="";
     form.requestSubmit();
   });
+  const copy=document.getElementById("ava-copy");
+  const copyStatus=document.getElementById("ava-copy-status");
+  const permalink=document.getElementById("ava-permalink");
+  copy.addEventListener("click",async ()=>{
+    try {
+      await navigator.clipboard.writeText(permalink.href);
+      copyStatus.textContent="Lien copié.";
+    } catch {
+      copyStatus.textContent="Ouvre le lien vers la demande pour copier son adresse.";
+      permalink.focus();
+    }
+  });
   form.addEventListener("submit",async event=>{
     event.preventDefault();
     const value=question.value.trim();
@@ -344,7 +397,8 @@
     if(filters.monthStart){share.set("mois-debut",filters.monthStart);share.set("mois-fin",filters.monthEnd);}
     if(filters.start){share.set("debut",filters.start);share.set("fin",filters.end);}
     filters.countries.forEach(country=>share.append("pays",country));
-    document.getElementById("ava-permalink").href="#"+share;
+    permalink.href="#"+share;
+    copyStatus.textContent="";
     document.getElementById("ava-share").hidden=false;
     trigger.disabled=true;output.textContent="Calcul des résultats…";output.setAttribute("aria-busy","true");
     try {
