@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trajectoires des maisons · ORVANCE</title><meta name="description" content="Comparez le chiffre d’affaires et les marges publiées des maisons de luxe, année par année.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="exploration.css">
+<link rel="icon" type="image/svg+xml" href="orvance.svg"><link rel="stylesheet" href="orvance.css"></head>
+<body><a class="skip-link" href="#contenu">Aller au contenu</a><header><div class="wrap top"><a class="brand orvance-brand" href="index.html" aria-label="ORVANCE, accueil"><img src="orvance.svg" width="28" height="28" alt=""><span class="orvance-word">ORVANCE</span></a><nav class="primary-nav" aria-label="Navigation principale"><a href="index.html">Marchés</a><a href="GROUPES.html">Groupes</a><a href="MARQUES.html">Marques</a><a href="COMPARATEUR.html">Comparateur</a><a href="ETUDES-MARCHE.html">Études</a><a href="DONNEES.html">Données</a><a href="AVA.html">AVA</a></nav></div></header>
+<main id="contenu" class="wrap content exploration" tabindex="-1">
+<h1>Trajectoires des maisons</h1>
+<p>Comparez les exercices civils complets. La base 100 mesure l’évolution depuis la première année commune.</p>
+<form id="filtres" class="filter-grid">
+<label>Indicateur <select id="mesure" name="mesure"><option value="ca">Chiffre d’affaires (M€)</option><option value="indice">Chiffre d’affaires (base 100)</option><option value="marge">Marge opérationnelle courante (%)</option></select></label>
+<label>Première maison <select id="premiere" name="premiere"></select></label>
+<label>Seconde maison <select id="seconde" name="seconde"></select></label>
+</form>
+<p id="bilan" role="status"></p>
+<figure id="figure" hidden><div id="graphique"></div><figcaption id="legende"></figcaption></figure>
+<div class="table-wrap" role="region" aria-label="Valeurs et sources" tabindex="0">
+<table><caption>Valeurs et sources par année</caption><thead><tr><th scope="col">Année</th><th scope="col" id="nom-a"></th><th scope="col" id="nom-b"></th></tr></thead><tbody id="valeurs"></tbody></table>
+</div>
+<p><a id="csv" download>Télécharger les observations sources (CSV)</a> · <a href="COUVERTURE.html">Voir la couverture</a></p>
+<noscript><p>Activez JavaScript pour le graphique et les filtres. <a href="data/marques-ventes.csv">Chiffres d’affaires</a> · <a href="data/marques-marges.csv">Marges</a></p></noscript>
+</main><script src="trajectoires-data.js" defer></script><script src="trajectoires.js" defer></script></body></html>
