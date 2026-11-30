@@ -403,6 +403,13 @@
     event.preventDefault();
     const original=question.value.trim();
     const resolved=window.avaConversation?.resolve(original)||{question:original};
+    if(resolved.local){
+      const previous=resolved.previous;
+      window.avaConversation.retain(original,previous.effective,resolved.answer,previous.filters,previous.reportContext,resolved.links);
+      question.value="";
+      document.querySelector("#ava-thread li:last-child")?.scrollIntoView({block:"nearest"});
+      return;
+    }
     if(resolved.clarification){
       output.replaceChildren(create("p",resolved.clarification));
       return;
@@ -444,7 +451,11 @@
       const request={question:value,original,filters};
       render(report,request);
       const answer=output.querySelector(".ava-text-answer p")?.textContent||"";
-      if(answer)window.avaConversation?.retain(original,value,answer,filters);
+      if(answer)window.avaConversation?.retain(original,value,answer,filters,{
+        brief:report.blocks.flatMap(block=>block.facts).slice(0,2).join(" ")||answer,
+        limits:report.limits.slice(0,8),
+        sources:[...new Set(report.blocks.flatMap(block=>[...block.source.official,block.source.csv]))].slice(0,8)
+      });
       last=report.blocks.length&&report.coverage?.length?{report,request}:null;
       followup.hidden=!last;
       followupQuery.value="";

@@ -15,6 +15,15 @@
     history.replaceChildren(...turns.map(turn=>{
       const item=node("li","");
       item.append(node("strong","Toi"),node("p",turn.question),node("strong","AVA"),node("p",turn.answer));
+      for(const source of Array.isArray(turn.links)?turn.links:[]){
+        try{
+          const url=new URL(source);
+          if(url.protocol!=="https:")continue;
+          const link=node("a",url.hostname.replace(/^www\./,""));
+          link.href=url.href;
+          item.append(link," ");
+        }catch{}
+      }
       return item;
     }));
     clear.hidden=!turns.length;
@@ -39,6 +48,18 @@
     const previous=turns.at(-1);
     const text=question.trim();
     if(!previous)return {question:text};
+    const action=clean(text).replace(/[?.!]+$/,"").trim();
+    if(/^(?:resume(?: le resultat)?|en bref|tes sources|sources|quelles sources|quelles limites|les limites|limites)$/.test(action)){
+      if(/sources/.test(action)){
+        const links=previous.reportContext?.sources||[];
+        return {local:true,previous,answer:links.length?"Voici les sources de la dernière analyse.":"Aucun lien source enregistré pour cet échange.",links};
+      }
+      if(/limites/.test(action)){
+        const limits=previous.reportContext?.limits;
+        return {local:true,previous,answer:limits?.length?limits.join(" "):limits?"Aucune limite supplémentaire signalée par le calcul.":"Les limites n’ont pas été enregistrées pour cet échange."};
+      }
+      return {local:true,previous,answer:previous.reportContext?.brief||previous.answer};
+    }
     const year=text.match(/^(?:et\s+)?(?:en|pour)\s+(20\d\d)\s*[?.!]*$/iu);
     if(year){
       const base=previous.effective.replace(/\b(?:de |entre )?20\d\d\s*(?:à|et|–|-)\s*20\d\d\b/giu,"")
@@ -56,8 +77,8 @@
       return {clarification:"Précise ce que tu veux approfondir, par exemple « Et en 2025 ? » ou « Et Hermès ? »."};
     return {question:text};
   }
-  function retain(question,effective,answer,filters){
-    turns=[...turns,{question,effective,answer,filters}].slice(-8);
+  function retain(question,effective,answer,filters,reportContext,links){
+    turns=[...turns,{question,effective,answer,filters,reportContext,links}].slice(-8);
     try{sessionStorage.setItem(key,JSON.stringify(turns));}catch{}
     render();
   }

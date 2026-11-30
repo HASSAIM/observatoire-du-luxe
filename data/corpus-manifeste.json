@@ -479,6 +479,17 @@
       "lignes": 30,
       "sha256": "196155f00fde4bc9ca21d9e4ef03e384ace02e313d18f59e2a258a5e16d674bb",
       "controle_doublons": null,
+      "modifie_depuis_reference": false,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt6c4abb44a100eb8e/6ad8dfaab86e4454136a6ed7/Moncler-Group-Comunicato-Stampa-9M-2026.pdf"
+      ]
+    },
+    {
+      "fichier": "marques-canaux.csv",
+      "lignes": 4,
+      "sha256": "a955a0f81fc546418fa59ba404c4a525fe4b19819f82b891d268f532ad1b4d86",
+      "controle_doublons": null,
       "modifie_depuis_reference": true,
       "dates_source_publiees": [],
       "sources": [
