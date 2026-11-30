@@ -45,10 +45,13 @@
       target.href="AVA.html#"+new URLSearchParams({q:"Compare le chiffre d’affaires de "+names.join(", ")+" sur les neuf premiers mois de 2026."});
     }
     if(update){
-      const params=new URLSearchParams();
-      if(filter.value.trim())params.set("q",filter.value.trim());
-      if(order.value!=="groupe")params.set("tri",order.value);
-      if(location.protocol!=="file:")history.replaceState(null,"",location.pathname+(params.size?"?"+params:""));
+      if(location.protocol==="file:")return;
+      const url=new URL(location.href);
+      url.searchParams.delete("q");
+      url.searchParams.delete("tri");
+      if(filter.value.trim())url.searchParams.set("q",filter.value.trim());
+      if(order.value!=="groupe")url.searchParams.set("tri",order.value);
+      history.replaceState(null,"",url);
     }
   }
   filter.addEventListener("input",()=>render(true));
