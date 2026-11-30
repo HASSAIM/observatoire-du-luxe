@@ -8,6 +8,7 @@
   } catch {}
   const history=document.getElementById("ava-thread");
   const clear=document.getElementById("ava-clear-thread");
+  const exportThread=document.getElementById("ava-export-thread");
   const node=(tag,text)=>{
     const el=document.createElement(tag);el.textContent=text;return el;
   };
@@ -27,8 +28,29 @@
       return item;
     }));
     clear.hidden=!turns.length;
+    exportThread.hidden=!turns.length;
     history.hidden=!turns.length;
   }
+  exportThread.addEventListener("click",()=>{
+    if(!turns.length)return;
+    const blocks=turns.map((turn,index)=>{
+      const sources=[...(Array.isArray(turn.links)?turn.links:[]),...(Array.isArray(turn.reportContext?.sources)?turn.reportContext.sources:[])];
+      const links=[...new Set(sources.filter(url=>typeof url==="string"&&/^https:\/\//.test(url)))];
+      return [
+        "Échange "+(index+1),"Toi : "+turn.question,
+        ...(turn.question!==turn.effective?["Question utilisée pour l’analyse : "+turn.effective]:[]),
+        "AVA : "+turn.answer,
+        ...(links.length?["Sources :",...links]:[])
+      ].join("\n");
+    });
+    const text=["ORVANCE · Conversation AVA","Échanges conservés dans cet onglet.",...blocks].join("\n\n")+"\n";
+    const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+    const a=node("a","");
+    a.href=url;
+    a.download="orvance-conversation.txt";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
   clear.addEventListener("click",()=>{
     turns=[];
     try{sessionStorage.removeItem(key);}catch{}
