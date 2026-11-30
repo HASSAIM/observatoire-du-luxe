@@ -11,8 +11,30 @@
   const ava=document.getElementById("region-ava");
   const initial=new URLSearchParams(location.search).get("entreprise");
   if([...select.options].some(option=>option.value===initial))select.value=initial;
+  const selectedRows=()=>data.filter(row=>row.entite===select.value);
+  const selectionUrl=base=>{
+    const url=new URL(base);
+    url.searchParams.set("entreprise",select.value);
+    return url;
+  };
+  document.getElementById("region-csv").addEventListener("click",()=>{
+    const rows=selectedRows();
+    const columns=Object.keys(rows[0]);
+    const quote=value=>'"'+String(value).replaceAll('"','""')+'"';
+    const csv=[columns,...rows.map(row=>columns.map(key=>row[key]))].map(row=>row.map(quote).join(";")).join("\r\n");
+    const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");
+    a.href=file;
+    a.download="orvance-ventes-regionales-"+select.value.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"")+".csv";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(file),1000);
+  });
   function render(){
-    const rows=data.filter(row=>row.entite===select.value);
+    const rows=selectedRows();
+    const share=selectionUrl(location.protocol==="file:"?
+      "https://hassaim.github.io/observatoire-du-luxe/POINT-GROUPES.html":location.href);
+    share.hash="point-regions";
+    document.getElementById("region-share").href=share.href;
     scope.textContent=rows[0].perimetre+" · janvier à septembre 2025 et 2026.";
     official.href=rows[0].source;
     ava.hidden=select.value==="Moncler (marque)";
@@ -32,8 +54,7 @@
   }
   select.addEventListener("change",()=>{
     if(location.protocol!=="file:"){
-      const url=new URL(location.href);
-      url.searchParams.set("entreprise",select.value);
+      const url=selectionUrl(location.href);
       history.replaceState(null,"",url);
     }
     render();
