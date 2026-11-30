@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibliothèque des données · ORVANCE</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="exploration.css">
+<link rel="icon" type="image/svg+xml" href="orvance.svg"><link rel="stylesheet" href="orvance.css"><link rel="stylesheet" href="explorateurs.css"><script defer src="bibliotheque-data.js"></script><script defer src="bibliotheque.js"></script></head>
+<body ><a class="skip-link" href="#contenu">Aller au contenu</a><header><div class="wrap top"><a class="brand orvance-brand" href="index.html" aria-label="ORVANCE, accueil"><img src="orvance.svg" width="28" height="28" alt=""><span class="orvance-word">ORVANCE</span></a><nav class="primary-nav" aria-label="Navigation principale"><a href="index.html">Marchés</a><a href="GROUPES.html">Groupes</a><a href="MARQUES.html">Marques</a><a href="COMPARATEUR.html">Comparateur</a><a href="ETUDES-MARCHE.html">Études</a><a href="DONNEES.html">Données</a><a href="AVA.html">AVA</a></nav></div></header>
+<main id="contenu" class="wrap content exploration" tabindex="-1">
+<h1>Bibliothèque des données</h1>
+<p>Explore les fichiers du corpus, leurs colonnes et un aperçu de leurs valeurs.</p>
+<p><a href="DONNEES.html">Recherche documentaire</a> · <a href="NOUVEAUTES.html">Révisions</a> · <a href="data/corpus-manifeste.json" download>Manifeste complet (JSON)</a></p>
+<form id="library-filters" class="controls explorer-controls">
+<label>Rechercher <input id="library-query" type="search" placeholder="Ex. Insee, boutiques, cuir"></label>
+<label>Thème <select id="library-topic"><option value="">Tous</option></select></label>
+<label>Source <select id="library-domain"><option value="">Toutes</option></select></label>
+<label>Trier <select id="library-sort"><option value="title">Nom</option><option value="rows">Nombre de lignes</option></select></label>
+<label class="explorer-check"><input id="library-verified" type="checkbox"> Clé de doublons contrôlée</label>
+<button type="reset">Réinitialiser</button>
+</form>
+<p id="library-summary" role="status"></p>
+<p><button id="library-export" type="button">Exporter la liste filtrée (CSV)</button> <a id="library-share" href="BIBLIOTHEQUE.html">Lien public de cette sélection</a></p>
+<section id="library-pins" hidden aria-labelledby="library-pins-title"><h2 id="library-pins-title">Fichiers épinglés</h2>
+<p id="library-pin-status" role="status"></p><div id="library-pin-comparison" class="table-wrap" tabindex="0" role="region" aria-label="Comparaison des fichiers"></div>
+<p><button id="library-pin-clear" type="button">Retirer toutes les épingles</button></p></section>
+<p id="library-pin-message" role="status"></p><ul id="library-list" class="explorer-list"></ul>
+<noscript><p>Le <a href="data/corpus-manifeste.json">manifeste et les liens sources</a> sont accessibles sans JavaScript.</p></noscript></main></body></html>
