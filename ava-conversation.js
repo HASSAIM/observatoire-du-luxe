@@ -60,13 +60,17 @@
       }
       return {local:true,previous,answer:previous.reportContext?.brief||previous.answer};
     }
-    const year=text.match(/^(?:et\s+)?(?:en|pour)\s+(20\d\d)\s*[?.!]*$/iu);
-    if(year){
+    const year=action.match(/^(?:et\s+)?(?:en|pour)\s+(20\d\d)$/);
+    const range=action.match(/^(?:et\s+)?(?:de|entre)\s+(20\d\d)\s+(?:a|et|–|-)\s+(20\d\d)$/);
+    if(year||range){
+      const start=Number((year||range)[1]),end=Number(range?.[2]||start);
+      if(end<start)return {clarification:"Indique la période dans l’ordre, par exemple « De 2022 à 2025 »."};
       const base=previous.effective.replace(/\b(?:de |entre )?20\d\d\s*(?:à|et|–|-)\s*20\d\d\b/giu,"")
-        .replace(/\b(?:en |pour |depuis )?20\d\d\b/giu,"").replace(/[ ?.]+$/u,"");
-      return {question:base+" en "+year[1]+".",filters:{...previous.filters,start:Number(year[1]),end:Number(year[1])}};
+        .replace(/\b(?:en |pour |depuis )?20\d\d\b/giu,"").replace(/\s{2,}/g," ").replace(/[ ?.]+$/u,"");
+      const date=start===end?" en "+start:" de "+start+" à "+end;
+      return {question:base+date+".",filters:{...previous.filters,start,end}};
     }
-    const entity=text.match(/^et\s+(.+?)\s*[?.!]*$/iu);
+    const entity=text.match(/^et\s+(?:pour\s+)?(.+?)\s*[?.!]*$/iu);
     const requested=entity&&named(entity[1]);
     if(requested){
       const match=[...previous.effective.matchAll(entityPattern)];
