@@ -1,0 +1,6 @@
+.veille-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-block:1.25rem}
+.veille-grid article{margin:0;overflow-wrap:anywhere}
+#veille-filtres{display:flex;align-items:end;flex-wrap:wrap;gap:.7rem}
+#veille-filtres label{display:grid;gap:.25rem;min-width:0}
+#veille-filtres input,#veille-filtres select{max-width:100%}
+#veille-export{margin-block:.3rem .8rem}
