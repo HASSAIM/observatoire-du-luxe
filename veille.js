@@ -92,7 +92,7 @@
   }
   filters.addEventListener("submit",event=>{event.preventDefault();render(true);});
   filters.addEventListener("input",()=>render(true));
-  filters.addEventListener("reset",()=>queueMicrotask(()=>render(true)));
+  filters.addEventListener("reset",()=>setTimeout(()=>render(true),0));
   button.addEventListener("click",()=>{
     const escape=value=>'"'+String(value??"").replaceAll('"','""')+'"';
     const dataRows=[["Source","Observation","Période","Type","Avant","Après","Unité","Source retenue","Publication précédente"],
