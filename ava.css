@@ -19,3 +19,12 @@
 #ava-filters input[type="number"]{width:7rem;margin:.25rem 0 .6rem}
 
 .ava-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;padding-left:1.2rem}
+
+.ava-coverage{border:1px solid #554e5b;border-radius:.75rem;padding:1rem;margin-block:1rem}
+.ava-coverage ul{display:grid;gap:.65rem;margin-bottom:0}
+.ava-coverage li p{margin:.2rem 0}
+.ava-chart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.ava-chart-controls label{display:flex;align-items:center;gap:.5rem}
+.ava-chart-controls button[aria-pressed="true"]{border-color:#f4a6df}
+.ava .trend{display:block;width:100%;height:auto}
+.ava-plot-hit{cursor:pointer}

@@ -38,48 +38,109 @@
     button.focus();
   }
   function drawSeries(parent,block) {
-    const active=block.series.filter(series=>series.values.some(value=>value!==null));
-    if(!active.length)return;
+    const series=block.series.filter(item=>item.values.some(Number.isFinite));
+    if(!series.length)return;
     const ns="http://www.w3.org/2000/svg";
+    const colors=["#f4a6df","#91c9ff","#ffb18b","#c9adff","#dbe187","#98ddd3","#fba9ac","#e8e0ff"];
+    const displayed=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+    const base=block.labels.findIndex((_,i)=>series.every(item=>item.values[i]>0));
     const svg=document.createElementNS(ns,"svg");
-    svg.setAttribute("viewBox","0 0 600 175");
+    svg.setAttribute("viewBox","0 0 600 205");
     svg.setAttribute("class","trend");
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label",block.title+" · chiffres exacts dans le tableau");
-    const palette=["#f4a6df","#91c9ff","#ffb18b","#c9adff","#dbe187","#98ddd3","#fba9ac","#e8e0ff"];
-    const max=Math.max(1,...active.flatMap(series=>series.values));
-    const x=i=>25+550*i/Math.max(1,block.labels.length-1);
-    const legend=create("ul");
-    active.forEach((series,index)=>{
-      const color=palette[index%palette.length];
-      const item=create("li",series.name);
-      item.style.color=color;
-      legend.append(item);
-      let line="";
-      let previous=false;
-      series.values.forEach((value,i)=>{
-        if(value===null){previous=false;return;}
-        const y=138-115*value/max;
-        line+=(previous?"L":"M")+x(i)+" "+y+" ";
-        previous=true;
-        const point=document.createElementNS(ns,"circle");
-        point.setAttribute("cx",x(i));point.setAttribute("cy",y);point.setAttribute("r","3");point.setAttribute("fill",color);
-        point.append(Object.assign(document.createElementNS(ns,"title"),{textContent:series.name+" · "+block.labels[i]+" · "+value+" M€"}));
-        svg.append(point);
-      });
-      const path=document.createElementNS(ns,"path");
-      path.setAttribute("d",line);path.setAttribute("fill","none");path.setAttribute("stroke",color);path.setAttribute("stroke-width","2");
-      svg.prepend(path);
+    svg.setAttribute("aria-hidden","true");
+    const unit=create("p","Échelle : M€ courants");
+    const summary=create("p");
+    summary.setAttribute("aria-live","polite");
+    const controls=create("div");
+    controls.className="ava-chart-controls";
+    const toggle=create("button","Évolution, base 100");
+    toggle.type="button";
+    toggle.setAttribute("aria-pressed","false");
+    const note=create("p",base<0?"La base 100 nécessite une année commune avec des valeurs positives.":
+      "Base commune : "+block.labels[base]+". Les ruptures de périmètre sont laissées vides en base 100.");
+    note.hidden=base>=0;
+    const picker=create("select");
+    const yearLabel=create("label","Année à lire ");
+    block.labels.forEach((year,index)=>{
+      const option=create("option",year);
+      option.value=String(index);
+      picker.append(option);
     });
-    const tickStep=Math.max(1,Math.ceil(block.labels.length/10));
-    block.labels.forEach((label,index)=>{
-      if(index%tickStep)return;
-      const tick=document.createElementNS(ns,"text");
-      tick.setAttribute("x",x(index));tick.setAttribute("y","163");tick.setAttribute("text-anchor","middle");tick.setAttribute("fill","#f5f2f6");tick.setAttribute("font-size","11");
-      tick.textContent=label;svg.append(tick);
+    picker.value=String(Math.max(0,base));
+    yearLabel.append(picker);
+    controls.append(yearLabel);
+    if(base>=0)controls.append(toggle);
+    let indexed=false;
+    const x=i=>62+523*i/Math.max(1,block.labels.length-1);
+    function element(tag,attrs,text){
+      const node=document.createElementNS(ns,tag);
+      Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));
+      if(text!==undefined)node.textContent=text;
+      return node;
+    }
+    function values(item){
+      if(!indexed)return item.values;
+      return item.values.map((value,i)=>Number.isFinite(value)&&(!item.scopes||item.scopes[i]===item.scopes[base])?
+        value/item.values[base]*100:null);
+    }
+    function render(){
+      svg.replaceChildren();
+      const selected=Number(picker.value);
+      const ceiling=Math.max(1,...series.flatMap(values));
+      const step=Math.max(1,Math.ceil(ceiling/4/Math.pow(10,Math.floor(Math.log10(ceiling/4))))*Math.pow(10,Math.floor(Math.log10(ceiling/4))));
+      const y=value=>169-144*value/(step*4);
+      for(let i=0;i<=4;i++){
+        const height=y(i*step);
+        svg.append(element("line",{x1:62,y1:height,x2:585,y2:height,stroke:"#554e5b"}),
+          element("text",{x:54,y:height+4,"text-anchor":"end","font-size":13,fill:"#f5f2f6"},displayed.format(i*step)));
+      }
+      svg.append(element("line",{x1:x(selected),x2:x(selected),y1:25,y2:169,stroke:"#ede5ef","stroke-dasharray":"4 4"}));
+      series.forEach((item,index)=>{
+        const color=colors[index%colors.length];
+        const points=values(item);
+        let path="", previous=false;
+        points.forEach((value,i)=>{
+          if(value===null){previous=false;return;}
+          path+=(previous?"L":"M")+x(i)+" "+y(value)+" ";
+          previous=true;
+        });
+        svg.append(element("path",{d:path,fill:"none",stroke:color,"stroke-width":2.5}));
+        points.forEach((value,i)=>{
+          if(value===null)return;
+          const hit=element("circle",{cx:x(i),cy:y(value),r:11,fill:"transparent"});
+          hit.classList.add("ava-plot-hit");
+          hit.addEventListener("click",()=>{picker.value=String(i);render();});
+          svg.append(element("circle",{cx:x(i),cy:y(value),r:i===selected?5:3,fill:color}),hit);
+        });
+      });
+      const stride=Math.max(1,Math.ceil(block.labels.length/7));
+      block.labels.forEach((label,i)=>{
+        if(i%stride&&i!==block.labels.length-1)return;
+        svg.append(element("text",{x:x(i),y:190,"text-anchor":i===0?"start":i===block.labels.length-1?"end":"middle",
+          fill:"#f5f2f6","font-size":13},label));
+      });
+      summary.textContent=block.labels[selected]+" · "+series.map(item=>{
+        const value=values(item)[selected];
+        return item.name+" : "+(value===null?"indisponible":displayed.format(value)+(indexed?" points":" M€"));
+      }).join(" · ");
+      unit.textContent=indexed?"Échelle : indice, "+block.labels[base]+" = 100":"Échelle : M€ courants";
+      note.hidden=!indexed&&base>=0;
+    }
+    picker.addEventListener("change",render);
+    toggle.addEventListener("click",()=>{
+      indexed=!indexed;
+      toggle.setAttribute("aria-pressed",String(indexed));
+      render();
+    });
+    const legend=create("ul");
+    series.forEach((item,index)=>{
+      const label=create("li",item.name);
+      label.style.color=colors[index%colors.length];
+      legend.append(label);
     });
     legend.className="ava-legend";
-    parent.append(svg,legend);
+    render();
+    parent.append(controls,unit,note,svg,legend,summary);
   }
   function drawPlot(parent,block) {
     if(Array.isArray(block.series)){drawSeries(parent,block);return;}
@@ -109,8 +170,28 @@
     curve.setAttribute("fill","none");curve.setAttribute("stroke","#f4a6df");curve.setAttribute("stroke-width","3");
     svg.append(curve);parent.append(svg);
   }
+  function renderCoverage(report) {
+    if(!report.coverage?.length)return;
+    const box=create("section");
+    box.className="ava-coverage";
+    box.append(create("h3","Ce qu’AVA a compris"));
+    if(report.selection?.length)box.append(create("p","Années indiquées dans la demande ou les filtres : "+report.selection.join(", ")+"."));
+    const list=create("ul");
+    for(const item of report.coverage){
+      const row=create("li");
+      row.append(create("strong",item.label+" · "+item.status));
+      const detail=[item.entities?.join(", "),item.periods?.length?"Années effectivement utilisées : "+item.periods.join(", "):""].filter(Boolean).join(" · ");
+      if(detail)row.append(create("p",detail));
+      for(const note of item.notes||[])row.append(create("p",note));
+      if(item.label==="Flux douaniers mensuels")addLink(row,"Ouvrir l’explorateur douanier","https://hassaim.github.io/observatoire-du-luxe/ETUDES-MARCHE.html#douanes");
+      list.append(row);
+    }
+    box.append(list);
+    output.append(box);
+  }
   function render(report,request) {
     output.replaceChildren(create("h2",report.heading));
+    renderCoverage(report);
     output.append(create("p",report.mode==="llm"?"Synthèse organisée avec le modèle, calculs ORVANCE.":"Synthèse calculée par ORVANCE. Le modèle est indisponible ou son résultat a été écarté."));
     if(report.version){
       const date=new Date().toISOString();
@@ -203,7 +284,8 @@
       if(!res.ok)throw new Error();
       render(await res.json(),{question:value,filters});
     } catch {
-      output.textContent="L’analyse est indisponible. Les résultats de la recherche documentaire restent accessibles ci-dessous.";
+      output.replaceChildren(create("p","L’analyse est indisponible pour le moment."));
+      addLink(output,"Ouvrir la recherche documentaire",new URL("DONNEES.html",location.href).href);
     } finally {trigger.disabled=false;output.removeAttribute("aria-busy");}
   });
 })();
