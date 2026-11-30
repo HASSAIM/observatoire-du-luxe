@@ -141,6 +141,19 @@
       ]
     },
     {
+      "fichier": "douanes-mensuelles-recentes.csv",
+      "lignes": 180,
+      "sha256": "53fc821965165ee941017354af36b3d96a278ce33bc85d118ab11e9d563bb71d",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [
+        "13/11/26 11:00:00"
+      ],
+      "sources": [
+        "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR+IT+DE.WORLD.7113+9101+9102.2.VALUE_IN_EUROS?startPeriod=2025-01&endPeriod=2026-09&format=SDMX-CSV"
+      ]
+    },
+    {
       "fichier": "etude-europe-ecarts.csv",
       "lignes": 56,
       "sha256": "43f625c242682ee503b80fe4e5322460cd6b163a8c5229ed0d86e765aa046df7",
@@ -437,14 +450,27 @@
     },
     {
       "fichier": "marques-marges.csv",
-      "lignes": 6,
-      "sha256": "60fe8eba2d652b44ef915275528b5367422b76faba5078eb1ff2c0f19c2e9bb3",
+      "lignes": 15,
+      "sha256": "c34405ff21932c663602211b41a15fc7bf86e51c09eed3f2e208510984dd2682",
       "controle_doublons": null,
       "modifie_depuis_reference": true,
       "dates_source_publiees": [],
       "sources": [
+        "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf",
         "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_Press_release_2021_FY_Results_17022022_19cf2236a3.pdf",
         "https://www.kering.com/en/news/2024-annual-results/"
+      ]
+    },
+    {
+      "fichier": "marques-regions.csv",
+      "lignes": 11,
+      "sha256": "b507322722565570ea64b11f76a9af1f4f3d0a1ba45ef6b6814af11f129eb4d9",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf"
       ]
     },
     {
@@ -456,7 +482,7 @@
         "cloture",
         "perimetre"
       ],
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf",

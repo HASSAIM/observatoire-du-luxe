@@ -1,0 +1,134 @@
+{
+  "observations_export_recent": 180,
+  "observations_communes": 108,
+  "valeurs_differentes": 0,
+  "nouveaux_mois_dans_cet_extrait": 72,
+  "cumuls_reconstitues": [
+    {
+      "pays": "France",
+      "produit": "7113",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 4912598306
+    },
+    {
+      "pays": "France",
+      "produit": "7113",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 5610046716
+    },
+    {
+      "pays": "France",
+      "produit": "9101",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 569858689
+    },
+    {
+      "pays": "France",
+      "produit": "9101",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 636611431
+    },
+    {
+      "pays": "France",
+      "produit": "9102",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 798875140
+    },
+    {
+      "pays": "France",
+      "produit": "9102",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 948387302
+    },
+    {
+      "pays": "Italie",
+      "produit": "7113",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 7851582301
+    },
+    {
+      "pays": "Italie",
+      "produit": "7113",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 7461493617
+    },
+    {
+      "pays": "Italie",
+      "produit": "9101",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 292540160
+    },
+    {
+      "pays": "Italie",
+      "produit": "9101",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 318402835
+    },
+    {
+      "pays": "Italie",
+      "produit": "9102",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 178908093
+    },
+    {
+      "pays": "Italie",
+      "produit": "9102",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 216087592
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "7113",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 1463280285
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "7113",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 1283864274
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "9101",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 409366862
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "9101",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 390214391
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "9102",
+      "annee": 2025,
+      "mois_fin": 8,
+      "cumul_eur": 748550356
+    },
+    {
+      "pays": "Allemagne",
+      "produit": "9102",
+      "annee": 2026,
+      "mois_fin": 8,
+      "cumul_eur": 858563867
+    }
+  ]
+}

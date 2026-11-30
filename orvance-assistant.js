@@ -150,7 +150,7 @@
     svg.setAttribute("class","trend");svg.setAttribute("role","img");
     svg.setAttribute("aria-label",block.title+" · "+(block.plotUnit||block.unit)+" · données exactes dans le tableau");
     if(block.chart==="bars") {
-      const rows=block.plot.length, max=Math.max(...block.plot);
+      const rows=block.plot.length, max=Math.max(1,...block.plot);
       svg.setAttribute("viewBox","0 0 600 "+(rows*25+12));
       block.plot.forEach((value,i)=>{
         const y=i*25+7;
@@ -183,7 +183,7 @@
       const detail=[item.entities?.join(", "),item.periods?.length?"Années effectivement utilisées : "+item.periods.join(", "):""].filter(Boolean).join(" · ");
       if(detail)row.append(create("p",detail));
       for(const note of item.notes||[])row.append(create("p",note));
-      if(item.label==="Flux douaniers mensuels")addLink(row,"Ouvrir l’explorateur douanier","https://hassaim.github.io/observatoire-du-luxe/ETUDES-MARCHE.html#douanes");
+      if(item.label==="Flux douaniers mensuels"&&item.status!=="Calculé")addLink(row,"Ouvrir l’explorateur douanier","https://hassaim.github.io/observatoire-du-luxe/ETUDES-MARCHE.html#douanes");
       list.append(row);
     }
     box.append(list);
@@ -238,6 +238,7 @@
       const links=create("p");
       addLink(links,"Analyse source",block.source.view);
       addLink(links,"CSV complet",block.source.csv);
+      for(const url of block.source.additionalCsv||[])addLink(links,"CSV historique complémentaire",url);
       block.source.official.forEach((url,i)=>addLink(links,"Source "+(i+1),url));
       section.append(links);output.append(section);
     }
@@ -249,18 +250,74 @@
   }
   const start=document.getElementById("ava-start");
   const end=document.getElementById("ava-end");
+  const months=new Intl.DateTimeFormat("fr-FR",{month:"long",timeZone:"UTC"});
+  const monthStart=document.getElementById("ava-month-start");
+  const monthEnd=document.getElementById("ava-month-end");
+  for(const input of [monthStart,monthEnd])for(let i=0;i<12;i++){
+    const option=create("option",months.format(new Date(Date.UTC(2000,i,1))));
+    option.value=String(i+1);
+    input.append(option);
+  }
+  const followup=document.getElementById("ava-followup");
+  const followupQuery=document.getElementById("ava-followup-query");
+  const followupStatus=document.getElementById("ava-followup-status");
+  const form=document.getElementById("ava-form");
+  let last=null;
   const countries=[...document.querySelectorAll('[name="ava-country"]')];
   const saved=new URLSearchParams(location.hash.slice(1));
   question.value=(saved.get("q")||"").slice(0,420);
   start.value=saved.get("debut")||"";
   end.value=saved.get("fin")||"";
+  monthStart.value=saved.get("mois-debut")||"";
+  monthEnd.value=saved.get("mois-fin")||"";
   countries.forEach(c=>{c.checked=saved.getAll("pays").includes(c.value);});
-  if(start.value||end.value||countries.some(c=>c.checked))document.getElementById("ava-filters").open=true;
+  if(start.value||end.value||monthStart.value||monthEnd.value||countries.some(c=>c.checked))document.getElementById("ava-filters").open=true;
   document.querySelectorAll(".ava-examples button").forEach(example=>example.addEventListener("click",()=>{
     question.value=example.dataset.question;
     question.focus();
   }));
-  document.getElementById("ava-form").addEventListener("submit",async event=>{
+  followup.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!last||trigger.disabled)return;
+    const text=followupQuery.value.trim();
+    const requestedYears=text.match(/^depuis (20\d{2})$|^(?:de |entre )?(20\d{2}) (?:à|et) (20\d{2})$/i);
+    const houses=text.match(/^(?:garde )?seulement (.+)$/i);
+    let revisedQuestion=last.request.question;
+    let revisedYears=[last.request.filters.start||"",last.request.filters.end||""];
+    if(requestedYears){
+      const observed=last.report.coverage.flatMap(item=>item.periods||[]);
+      const from=Number(requestedYears[1]||requestedYears[2]);
+      const to=Number(requestedYears[3]||last.request.filters.end||Math.max(...observed));
+      if(!Number.isInteger(to)||to<from){
+        followupStatus.textContent="Indique une période complète, par exemple « de 2022 à 2025 ».";
+        return;
+      }
+      revisedYears=[from,to];
+    }else if(houses&&last.report.coverage.every(item=>/^(Ventes|Marges) des maisons$/.test(item.label))){
+      const observed=new Set(last.report.coverage.flatMap(item=>item.entities||[]));
+      const names=houses[1].split(/,| et /i).map(name=>name.trim().toLowerCase());
+      const selected=[...observed].filter(name=>names.includes(name.toLowerCase()));
+      if(selected.length!==names.length){
+        followupStatus.textContent="Choisis des maisons de la réponse précédente.";
+        return;
+      }
+      const measures=last.report.coverage.map(item=>item.label.startsWith("Marges")?"la marge":"le chiffre d’affaires");
+      const years=last.report.selection||[];
+      const period=years.length===2?" de "+years[0]+" à "+years[1]:years.length?" en "+years.join(", "):"";
+      revisedQuestion="Compare "+measures.join(" et ")+" de "+selected.join(" et ")+period+".";
+    }else{
+      followupStatus.textContent="Essaie « Depuis 2023 » ou filtre les maisons d’une analyse dédiée.";
+      return;
+    }
+    start.value=revisedYears[0];end.value=revisedYears[1];
+    monthStart.value=last.request.filters.monthStart||"";
+    monthEnd.value=last.request.filters.monthEnd||"";
+    countries.forEach(c=>{c.checked=last.request.filters.countries.includes(c.value);});
+    question.value=revisedQuestion;
+    followupStatus.textContent="";
+    form.requestSubmit();
+  });
+  form.addEventListener("submit",async event=>{
     event.preventDefault();
     const value=question.value.trim();
     if(value.length<4){output.textContent="Saisis une question pour lancer l’analyse.";question.focus();return;}
@@ -274,7 +331,17 @@
       filters.start=Number(start.value);
       filters.end=Number(end.value);
     }
+    if(monthStart.value||monthEnd.value){
+      if(!monthStart.value||!monthEnd.value||Number(monthStart.value)>Number(monthEnd.value)){
+        output.textContent="Indique deux mois dans l’ordre chronologique.";
+        monthStart.focus();
+        return;
+      }
+      filters.monthStart=Number(monthStart.value);
+      filters.monthEnd=Number(monthEnd.value);
+    }
     const share=new URLSearchParams({q:value});
+    if(filters.monthStart){share.set("mois-debut",filters.monthStart);share.set("mois-fin",filters.monthEnd);}
     if(filters.start){share.set("debut",filters.start);share.set("fin",filters.end);}
     filters.countries.forEach(country=>share.append("pays",country));
     document.getElementById("ava-permalink").href="#"+share;
@@ -283,7 +350,12 @@
     try {
       const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:value,filters}),signal:AbortSignal.timeout(20000)});
       if(!res.ok)throw new Error();
-      render(await res.json(),{question:value,filters});
+      const report=await res.json();
+      const request={question:value,filters};
+      render(report,request);
+      last=report.blocks.length&&report.coverage?.length?{report,request}:null;
+      followup.hidden=!last;
+      followupQuery.value="";
     } catch {
       output.replaceChildren(create("p","L’analyse est indisponible pour le moment."));
       addLink(output,"Ouvrir la recherche documentaire",new URL("DONNEES.html",location.href).href);
