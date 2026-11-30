@@ -163,6 +163,19 @@
       ]
     },
     {
+      "fichier": "entreprises-regions-2026.csv",
+      "lignes": 11,
+      "sha256": "039db293ba390811f566b82c7d5a9f24dc3dc3aac175a8d58a37270b2300ceb1",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://group.ferragamo.com/resource/blob/1248362/320659688b6620fd3f9165d6dbc76e81/2026-10-20-press-release-9m-2026-data.pdf",
+        "https://investor.brunellocucinelli.com/yep-content/media/The_Board_of_Directors_examines_Sales_Result_at_30_September_2026.pdf",
+        "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt6c4abb44a100eb8e/6ad8dfaab86e4454136a6ed7/Moncler-Group-Comunicato-Stampa-9M-2026.pdf"
+      ]
+    },
+    {
       "fichier": "etude-europe-ecarts.csv",
       "lignes": 56,
       "sha256": "43f625c242682ee503b80fe4e5322460cd6b163a8c5229ed0d86e765aa046df7",
@@ -315,7 +328,7 @@
       "lignes": 12,
       "sha256": "e8ebe6f93bbc8e65c86cc80fc3e579dcc7dc60d683394d3427ae4fdeff56d31c",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-10/1792602512/hermes_20261022_revenue_q3_en.pdf",
