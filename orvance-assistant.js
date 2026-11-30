@@ -245,6 +245,7 @@
       const list=create("ul");report.limits.forEach(l=>list.append(create("li",l)));
       output.append(create("h3","Limites"),list);
     }
+    window.avaRapport?.attach(output,report,request);
   }
   const start=document.getElementById("ava-start");
   const end=document.getElementById("ava-end");

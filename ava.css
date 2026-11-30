@@ -28,3 +28,5 @@
 .ava-chart-controls button[aria-pressed="true"]{border-color:#f4a6df}
 .ava .trend{display:block;width:100%;height:auto}
 .ava-plot-hit{cursor:pointer}
+
+.ava-report-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-block:.75rem}
