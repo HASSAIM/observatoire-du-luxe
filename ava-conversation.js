@@ -1,0 +1,66 @@
+"use strict";
+(() => {
+  const key="orvance.ava.thread.v1";
+  let turns=[];
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(key)||"[]");
+    if(Array.isArray(saved))turns=saved.filter(t=>typeof t?.question==="string"&&typeof t.effective==="string"&&typeof t.answer==="string").slice(-8);
+  } catch {}
+  const history=document.getElementById("ava-thread");
+  const clear=document.getElementById("ava-clear-thread");
+  const node=(tag,text)=>{
+    const el=document.createElement(tag);el.textContent=text;return el;
+  };
+  function render(){
+    history.replaceChildren(...turns.map(turn=>{
+      const item=node("li","");
+      item.append(node("strong","Toi"),node("p",turn.question),node("strong","AVA"),node("p",turn.answer));
+      return item;
+    }));
+    clear.hidden=!turns.length;
+    history.hidden=!turns.length;
+  }
+  clear.addEventListener("click",()=>{
+    turns=[];
+    try{sessionStorage.removeItem(key);}catch{}
+    document.getElementById("query").value="";
+    document.getElementById("ava-form").reset();
+    document.getElementById("orvance-ai-report").replaceChildren();
+    document.getElementById("ava-followup").hidden=true;
+    document.getElementById("ava-share").hidden=true;
+    window.dispatchEvent(new Event("ava-thread-clear"));
+    render();
+  });
+  const clean=text=>text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  const names=["LVMH","Hermès","Kering","Richemont","Burberry","Swatch","Ferragamo","Brunello Cucinelli","Moncler Group","Prada Group","Gucci","Saint Laurent","Bottega Veneta","Miu Miu","Stone Island","Prada"];
+  const named=text=>names.find(n=>clean(n)===clean(text.trim()));
+  const entityPattern=new RegExp(names.join("|"),"giu");
+  function resolve(question){
+    const previous=turns.at(-1);
+    const text=question.trim();
+    if(!previous)return {question:text};
+    const year=text.match(/^(?:et\s+)?(?:en|pour)\s+(20\d\d)\s*[?.!]*$/iu);
+    if(year){
+      const base=previous.effective.replace(/\b(?:de |entre )?20\d\d\s*(?:à|et|–|-)\s*20\d\d\b/giu,"")
+        .replace(/\b(?:en |pour |depuis )?20\d\d\b/giu,"").replace(/[ ?.]+$/u,"");
+      return {question:base+" en "+year[1]+".",filters:{...previous.filters,start:Number(year[1]),end:Number(year[1])}};
+    }
+    const entity=text.match(/^et\s+(.+?)\s*[?.!]*$/iu);
+    const requested=entity&&named(entity[1]);
+    if(requested){
+      const match=[...previous.effective.matchAll(entityPattern)];
+      if(match.length===1)return {question:previous.effective.replace(entityPattern,requested),filters:previous.filters};
+      return {clarification:"J’ai plusieurs entreprises dans la question précédente. Indique la mesure et l’entreprise que tu veux comparer."};
+    }
+    if(/^(?:pourquoi|comment|et|pareil|idem)\s*[?.!]*$/iu.test(text))
+      return {clarification:"Précise ce que tu veux approfondir, par exemple « Et en 2025 ? » ou « Et Hermès ? »."};
+    return {question:text};
+  }
+  function retain(question,effective,answer,filters){
+    turns=[...turns,{question,effective,answer,filters}].slice(-8);
+    try{sessionStorage.setItem(key,JSON.stringify(turns));}catch{}
+    render();
+  }
+  window.avaConversation={resolve,retain};
+  render();
+})();

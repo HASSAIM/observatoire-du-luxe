@@ -39,3 +39,9 @@
 #ava-copy{margin-inline:.45rem}
 
 .ava-carnet-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+
+.ava-thread{list-style:none;padding:0;display:grid;gap:.7rem}
+.ava-thread[hidden]{display:none}
+.ava-thread li{border-inline-start:2px solid #8e5790;padding:.4rem .8rem;overflow-wrap:anywhere}
+.ava-thread li p{margin:.25rem 0 .55rem}
+.ava-text-answer{margin-block:1rem}

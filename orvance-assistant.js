@@ -213,6 +213,17 @@
   }
   function render(report,request) {
     output.replaceChildren(create("h2",report.heading));
+    if(request.original&&request.original!==request.question)output.append(create("p","Question comprise : "+request.question));
+    const answer=create("div");
+    answer.className="ava-text-answer";
+    answer.append(create("h3","Réponse d’AVA"));
+    const available=report.blocks.flatMap(block=>block.facts);
+    const ordered=[...new Set([...report.highlights,...available])];
+    const numeric=ordered.filter(fact=>/\d/.test(fact)&&!/^[^:]*\bbases?\b/i.test(fact));
+    const facts=[...new Set([...numeric,...ordered])];
+    if(facts.length)answer.append(create("p",facts.slice(0,3).join(" ")));
+    else answer.append(create("p",report.limits[0]||"Je n’ai pas trouvé ce résultat dans les données disponibles."));
+    output.append(answer);
     renderCoverage(report);
     output.append(create("p",report.mode==="llm"?"Synthèse organisée avec le modèle, calculs ORVANCE.":"Synthèse calculée par ORVANCE. Le modèle est indisponible ou son résultat a été écarté."));
     if(report.version){
@@ -230,9 +241,7 @@
       });
       output.append(create("p","Version des données : "+report.version.slice(0,12)),archive);
     }
-    const points=create("ul");
-    for(const fact of report.highlights)points.append(create("li",fact));
-    output.append(points);
+
     for(const block of report.blocks) {
       const section=create("section");
       section.append(create("h3",block.title),create("p",block.unit));
@@ -323,6 +332,7 @@
   const followupStatus=document.getElementById("ava-followup-status");
   const form=document.getElementById("ava-form");
   let last=null;
+  window.addEventListener("ava-thread-clear",()=>{last=null;});
   const countries=[...document.querySelectorAll('[name="ava-country"]')];
   const saved=new URLSearchParams(location.hash.slice(1));
   question.value=(saved.get("q")||"").slice(0,420);
@@ -391,7 +401,13 @@
   });
   form.addEventListener("submit",async event=>{
     event.preventDefault();
-    const value=question.value.trim();
+    const original=question.value.trim();
+    const resolved=window.avaConversation?.resolve(original)||{question:original};
+    if(resolved.clarification){
+      output.replaceChildren(create("p",resolved.clarification));
+      return;
+    }
+    const value=resolved.question;
     if(value.length<4){output.textContent="Saisis une question pour lancer l’analyse.";question.focus();return;}
     const filters={countries:countries.filter(c=>c.checked).map(c=>c.value)};
     if(start.value||end.value){
@@ -412,6 +428,7 @@
       filters.monthStart=Number(monthStart.value);
       filters.monthEnd=Number(monthEnd.value);
     }
+    Object.assign(filters,resolved.filters||{});
     const share=new URLSearchParams({q:value});
     if(filters.monthStart){share.set("mois-debut",filters.monthStart);share.set("mois-fin",filters.monthEnd);}
     if(filters.start){share.set("debut",filters.start);share.set("fin",filters.end);}
@@ -419,19 +436,22 @@
     permalink.href="#"+share;
     copyStatus.textContent="";
     document.getElementById("ava-share").hidden=false;
-    trigger.disabled=true;output.textContent="Calcul des résultats…";output.setAttribute("aria-busy","true");
+    trigger.disabled=true;document.getElementById("ava-clear-thread").disabled=true;output.textContent="Calcul des résultats…";output.setAttribute("aria-busy","true");
     try {
       const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:value,filters}),signal:AbortSignal.timeout(20000)});
       if(!res.ok)throw new Error();
       const report=await res.json();
-      const request={question:value,filters};
+      const request={question:value,original,filters};
       render(report,request);
+      const answer=output.querySelector(".ava-text-answer p")?.textContent||"";
+      if(answer)window.avaConversation?.retain(original,value,answer,filters);
       last=report.blocks.length&&report.coverage?.length?{report,request}:null;
       followup.hidden=!last;
       followupQuery.value="";
+      question.value="";
     } catch {
       output.replaceChildren(create("p","L’analyse est indisponible pour le moment."));
       addLink(output,"Ouvrir la recherche documentaire",new URL("DONNEES.html",location.href).href);
-    } finally {trigger.disabled=false;output.removeAttribute("aria-busy");}
+    } finally {trigger.disabled=false;document.getElementById("ava-clear-thread").disabled=false;output.removeAttribute("aria-busy");}
   });
 })();
