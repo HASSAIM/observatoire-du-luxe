@@ -436,19 +436,35 @@
       "sources": []
     },
     {
+      "fichier": "marques-marges.csv",
+      "lignes": 6,
+      "sha256": "60fe8eba2d652b44ef915275528b5367422b76faba5078eb1ff2c0f19c2e9bb3",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf",
+        "https://www.kering.com/en/news/2024-annual-results/"
+      ]
+    },
+    {
       "fichier": "marques-ventes.csv",
-      "lignes": 17,
-      "sha256": "a498d0cdd790b66928642096e21cc2584aa99b11dc16fa050cf26ab679fb9142",
+      "lignes": 32,
+      "sha256": "461a5ddaf03d4e054f39df214fe0b410029f4ef51014599678bd22d4f0876e09",
       "controle_doublons": [
         "marque",
         "cloture",
         "perimetre"
       ],
-      "modifie_depuis_reference": false,
+      "modifie_depuis_reference": true,
       "dates_source_publiees": [],
       "sources": [
         "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf",
+        "https://www.kering.com/api/download-file/?path=Kering_Press_release_2021_FY_Results_17022022_19cf2236a3.pdf",
         "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt045d4d3f55ee3c5a/69c41c93fc5d0628f24862ef/Moncler-Group-Annual-Report-2025.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2023/inglese/annual-report-2022/e-2022%20Annual%20Report.pdf",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf",
         "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2026/inglese/e_Annual_Report_2025.pdf"
       ]
     },

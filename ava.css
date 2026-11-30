@@ -17,3 +17,5 @@
 #ava-filters fieldset{margin:.75rem 0;border:1px solid #55505c;border-radius:.5rem}
 #ava-filters fieldset label{display:inline-flex;align-items:center;gap:.25rem;margin-inline-end:.9rem}
 #ava-filters input[type="number"]{width:7rem;margin:.25rem 0 .6rem}
+
+.ava-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;padding-left:1.2rem}

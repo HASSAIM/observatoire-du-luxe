@@ -1,0 +1,401 @@
+{
+  "date": "2026-11-30",
+  "version_precedente": "34563a7f9e1ea75160ccdf9d6e047021178054b4",
+  "changements": [
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Bottega Veneta",
+        "cloture": "2021-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Bottega Veneta",
+        "groupe": "Kering",
+        "cloture": "2021-12-31",
+        "millions_eur": "1502,8",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Press_release_2021_FY_Results_17022022_19cf2236a3.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Bottega Veneta",
+        "cloture": "2022-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Bottega Veneta",
+        "groupe": "Kering",
+        "cloture": "2022-12-31",
+        "millions_eur": "1740",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Bottega Veneta",
+        "cloture": "2023-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Bottega Veneta",
+        "groupe": "Kering",
+        "cloture": "2023-12-31",
+        "millions_eur": "1645",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Gucci",
+        "cloture": "2021-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Gucci",
+        "groupe": "Kering",
+        "cloture": "2021-12-31",
+        "millions_eur": "9730,9",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Press_release_2021_FY_Results_17022022_19cf2236a3.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Gucci",
+        "cloture": "2022-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Gucci",
+        "groupe": "Kering",
+        "cloture": "2022-12-31",
+        "millions_eur": "10487",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Gucci",
+        "cloture": "2023-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Gucci",
+        "groupe": "Kering",
+        "cloture": "2023-12-31",
+        "millions_eur": "9873",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Miu Miu",
+        "cloture": "2021-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Miu Miu",
+        "groupe": "Prada",
+        "cloture": "2021-12-31",
+        "millions_eur": "406,040",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2023/inglese/annual-report-2022/e-2022%20Annual%20Report.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Miu Miu",
+        "cloture": "2022-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Miu Miu",
+        "groupe": "Prada",
+        "cloture": "2022-12-31",
+        "millions_eur": "488,952",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Miu Miu",
+        "cloture": "2023-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Miu Miu",
+        "groupe": "Prada",
+        "cloture": "2023-12-31",
+        "millions_eur": "753,234",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Prada",
+        "cloture": "2021-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Prada",
+        "groupe": "Prada",
+        "cloture": "2021-12-31",
+        "millions_eur": "2901,887",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2023/inglese/annual-report-2022/e-2022%20Annual%20Report.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Prada",
+        "cloture": "2022-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Prada",
+        "groupe": "Prada",
+        "cloture": "2022-12-31",
+        "millions_eur": "3647,805",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Prada",
+        "cloture": "2023-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Prada",
+        "groupe": "Prada",
+        "cloture": "2023-12-31",
+        "millions_eur": "3912,309",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Saint Laurent",
+        "cloture": "2021-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Saint Laurent",
+        "groupe": "Kering",
+        "cloture": "2021-12-31",
+        "millions_eur": "2521",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Press_release_2021_FY_Results_17022022_19cf2236a3.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Saint Laurent",
+        "cloture": "2022-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Saint Laurent",
+        "groupe": "Kering",
+        "cloture": "2022-12-31",
+        "millions_eur": "3300",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-ventes.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Saint Laurent",
+        "cloture": "2023-12-31",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants."
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Saint Laurent",
+        "groupe": "Kering",
+        "cloture": "2023-12-31",
+        "millions_eur": "3179",
+        "exercice_complet": "True",
+        "perimetre": "Tous canaux publiés, exercice civil complet, euros courants.",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_Presentation_2023_Full_year_results_b0719c3b13.pdf"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Bottega Veneta",
+        "annee": "2024"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Bottega Veneta",
+        "annee": "2024",
+        "marge_operationnelle_courante_pct": "14,9",
+        "source": "https://www.kering.com/en/news/2024-annual-results/"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Bottega Veneta",
+        "annee": "2025"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Bottega Veneta",
+        "annee": "2025",
+        "marge_operationnelle_courante_pct": "15,6",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Gucci",
+        "annee": "2024"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Gucci",
+        "annee": "2024",
+        "marge_operationnelle_courante_pct": "21,0",
+        "source": "https://www.kering.com/en/news/2024-annual-results/"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Gucci",
+        "annee": "2025"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Gucci",
+        "annee": "2025",
+        "marge_operationnelle_courante_pct": "16,1",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Saint Laurent",
+        "annee": "2024"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Saint Laurent",
+        "annee": "2024",
+        "marge_operationnelle_courante_pct": "20,6",
+        "source": "https://www.kering.com/en/news/2024-annual-results/"
+      }
+    },
+    {
+      "fichier": "marques-marges.csv",
+      "type": "Ajout",
+      "cle": {
+        "marque": "Saint Laurent",
+        "annee": "2025"
+      },
+      "avant": null,
+      "apres": {
+        "marque": "Saint Laurent",
+        "annee": "2025",
+        "marge_operationnelle_courante_pct": "20,0",
+        "source": "https://www.kering.com/api/download-file/?path=Kering_2025_Results_Press_Release_bd7165a4ea.pdf"
+      }
+    }
+  ],
+  "ecarts_entre_publications": [
+    {
+      "marque": "Prada",
+      "annee": 2022,
+      "unite": "M€",
+      "rapport_initial": 3647.841,
+      "comparatif_ulterieur": 3647.805,
+      "source_initiale": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2023/inglese/annual-report-2022/e-2022%20Annual%20Report.pdf",
+      "source_retenue": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+    },
+    {
+      "marque": "Miu Miu",
+      "annee": 2022,
+      "unite": "M€",
+      "rapport_initial": 488.915,
+      "comparatif_ulterieur": 488.952,
+      "source_initiale": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2023/inglese/annual-report-2022/e-2022%20Annual%20Report.pdf",
+      "source_retenue": "https://www.pradagroup.com/content/dam/pradagroup/documents/Shareholderinformation/2024/Inglese/E1913_AR.pdf"
+    }
+  ]
+}

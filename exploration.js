@@ -1,6 +1,8 @@
 "use strict";
 const {markets: baseMarkets, divisions} = window.exploration;
-const brands=[...window.exploration.brands,window.societes.brand];
+const brands=[...window.exploration.brands,window.societes.brand].map(brand=>({
+  ...brand,rows:[...brand.rows,...(window.marquesHistoriques||[]).filter(row=>row.name===brand.name)]
+}));
 const groups=[...window.exploration.groups,window.societes.group];
 const publishedPeriods=[...window.reperes.extra,...window.societes.extra];
 const markets = [...baseMarkets.map(row=>({
@@ -165,13 +167,18 @@ function initEntities(type) {
       return prior?.value>0?number(100*(r.value/prior.value-1))+" %":"—";
     };
     const values=rows.map(r=>[date(r.period),number(r.value)+" "+esc(unitLabel(r.unit)),...(type==="groups"?[number(r.margin)+" % · "+esc(r.profit)]:[growth(r)]),esc(r.note),external(r.source)]);
+    const margins=(window.marquesMarges||[]).filter(row=>row.marque===item.name);
+    const marginTable=margins.length?'<h3>Marge opérationnelle courante</h3>'+table(
+      ["Année civile","Marge publiée","Source"],margins.map(row=>[
+        row.annee,esc(row.marge_operationnelle_courante_pct)+" %",external(row.source)
+      ]),"Marge par exercice"):"";
     const more=publishedPeriods.filter(r=>r.type===type&&r.id===item.id);
     const details=more.length?'<h3>Trimestres et cumuls publiés</h3>'+table(["Dates","Mesure","Montant","Source"],more.map(r=>[date(r.start)+" – "+date(r.end),esc(r.kind||"Chiffre d’affaires"),number(r.value)+" "+unitLabel(r.unit),external(r.source)]),"Périodes publiées"):"";
     const divisionInfo=type==="groups"&&item.id==="lvmh"?'<h3>Activités de LVMH</h3>'+table(["Division","2025, M€","Source"],divisions.map(r=>[r.name,number(r.value),external(r.source)]),"Divisions LVMH"):"";
     const members=type==="groups"?brands.filter(b=>clean(b.group).replaceAll(" ","-")===item.id):[];
     byId("entity-result").innerHTML='<h2>'+esc(item.name)+'</h2>'+meta+coverage+
       (rows.length?table(headers,values,"Chiffres publiés pour "+item.name):'<p>Aucun chiffre d’affaires individuel retenu dans les publications consultées. Les totaux de groupe et de division restent sur leurs fiches.</p>')+
-      details+divisionInfo+(members.length?'<h3>Marques documentées</h3><ul class="related">'+members.map(b=>'<li>'+entityLink(b,"brands")+'</li>').join("")+'</ul>':"")+
+      details+marginTable+divisionInfo+(members.length?'<h3>Marques documentées</h3><ul class="related">'+members.map(b=>'<li>'+entityLink(b,"brands")+'</li>').join("")+'</ul>':"")+
       '<p><a href="#'+item.id+'" data-entity-id="'+item.id+'">Lien direct vers cette fiche</a> · <a href="COMPARATEUR.html#'+type+':'+item.id+'">Ajouter au comparateur</a></p>';
   }
   query.addEventListener("input",()=>render());
