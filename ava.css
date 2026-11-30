@@ -37,3 +37,5 @@
 .ava-display-options button[aria-pressed="true"]{border-color:#f4a6df}
 [data-ava-view="chart"]>.table-wrap,[data-ava-view="table"]>.ava-display-chart{display:none}
 #ava-copy{margin-inline:.45rem}
+
+.ava-carnet-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}

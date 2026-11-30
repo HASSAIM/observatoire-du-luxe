@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet · ORVANCE</title><meta name="description" content="Maisons et rattachements documentés, avec les chiffres individuels disponibles dans les publications consultées.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="exploration.css">
+<link rel="icon" type="image/svg+xml" href="orvance.svg"><link rel="stylesheet" href="orvance.css"><link rel="stylesheet" href="veille.css"><link rel="stylesheet" href="carnet.css"><script defer src="carnet-store.js"></script><script defer src="carnet.js"></script></head>
+<body data-view="brands"><a class="skip-link" href="#contenu">Aller au contenu</a><header><div class="wrap top"><a class="brand orvance-brand" href="index.html" aria-label="ORVANCE, accueil"><img src="orvance.svg" width="28" height="28" alt=""><span class="orvance-word">ORVANCE</span></a><nav class="primary-nav" aria-label="Navigation principale"><a href="index.html">Marchés</a><a href="GROUPES.html">Groupes</a><a href="MARQUES.html">Marques</a><a href="COMPARATEUR.html">Comparateur</a><a href="ETUDES-MARCHE.html">Études</a><a href="DONNEES.html">Données</a><a href="AVA.html">AVA</a></nav></div></header>
+<main id="contenu" class="wrap content exploration" tabindex="-1"><h1>Carnet d’analyses</h1>
+<p>Retrouve les résultats enregistrés depuis AVA avec leurs chiffres, leurs sources et leur version. Le carnet est conservé dans ce navigateur.</p>
+<p><a href="AVA.html">Ouvrir AVA</a> · <a href="https://hassaim.github.io/observatoire-du-luxe/CARNET.html" id="carnet-public">Ouvrir le carnet en ligne</a></p>
+<div class="controls carnet-tools"><label>Rechercher <input type="search" id="carnet-search"></label>
+<label>Version des données <select id="carnet-version"><option value="">Toutes les versions</option></select></label>
+<label>Trier <select id="carnet-sort"><option value="recent">Plus récentes</option><option value="title">Titre</option></select></label>
+<label><input type="checkbox" id="carnet-stars"> Favoris seulement</label></div>
+<div class="carnet-tools"><button type="button" id="carnet-export">Exporter le carnet (JSON)</button>
+<label>Importer un carnet <input type="file" id="carnet-import" accept=".json,application/json"></label>
+<button type="button" id="carnet-undo" hidden>Annuler le retrait</button></div>
+<p id="carnet-status" role="status"></p><div id="carnet-list"></div>
+<noscript><p>Active JavaScript pour utiliser le carnet.</p></noscript></main></body></html>

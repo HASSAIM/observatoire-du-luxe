@@ -44,6 +44,15 @@
       "sources": []
     },
     {
+      "fichier": "couverture-maisons.csv",
+      "lignes": 135,
+      "sha256": "59aabc10c168d6c989b034da8bf45f34ff4c1f239503ae3567672c4ab552dd94",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": []
+    },
+    {
       "fichier": "cucinelli-regions.csv",
       "lignes": 3,
       "sha256": "cad07626def4f57e1eb8e2be18d8afff5696a7a2444d664add2579cefa2db9bb",
@@ -145,7 +154,7 @@
       "lignes": 180,
       "sha256": "53fc821965165ee941017354af36b3d96a278ce33bc85d118ab11e9d563bb71d",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [
         "13/11/26 11:00:00"
       ],
@@ -453,7 +462,7 @@
       "lignes": 15,
       "sha256": "c34405ff21932c663602211b41a15fc7bf86e51c09eed3f2e208510984dd2682",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf",
@@ -467,7 +476,7 @@
       "lignes": 11,
       "sha256": "b507322722565570ea64b11f76a9af1f4f3d0a1ba45ef6b6814af11f129eb4d9",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf"

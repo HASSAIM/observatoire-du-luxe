@@ -288,6 +288,25 @@
       output.append(create("h3","Limites"),list);
     }
     window.avaRapport?.attach(output,report,request);
+    if(report.blocks.length&&report.version&&window.orvanceCarnet){
+      const action=create("button","Enregistrer dans mon carnet");
+      action.type="button";
+      const note=create("span");
+      note.setAttribute("role","status");
+      const area=create("p");
+      area.className="ava-carnet-actions";
+      area.append(action," ",note);
+      output.firstElementChild.after(area);
+      action.addEventListener("click",()=>{
+        try {
+          const saved=window.orvanceCarnet.saveReport(report,request,permalink.href);
+          note.textContent=saved?"Analyse enregistrée.":"Cette analyse figure déjà dans le carnet.";
+          addLink(note,"Ouvrir le carnet",new URL("CARNET.html",location.href).href);
+        } catch(error) {
+          note.textContent=error.message||"Le navigateur ne peut pas enregistrer cette analyse.";
+        }
+      });
+    }
   }
   const start=document.getElementById("ava-start");
   const end=document.getElementById("ava-end");

@@ -62,7 +62,7 @@
     copy.removeAttribute("id");
     copy.removeAttribute("aria-live");
     copy.removeAttribute("aria-busy");
-    copy.querySelectorAll("button,.ava-report-actions,.ava-chart-controls,.ava-plot-hit,[hidden]").forEach(node=>node.remove());
+    copy.querySelectorAll("button,.ava-report-actions,.ava-carnet-actions,.ava-chart-controls,.ava-plot-hit,[hidden]").forEach(node=>node.remove());
     copy.querySelectorAll("[tabindex],[aria-live]").forEach(node=>{
       node.removeAttribute("tabindex");
       node.removeAttribute("aria-live");
