@@ -182,6 +182,12 @@ function initEntities(type) {
       ["Canal","Janv.–sept. 2025","Janv.–sept. 2026","À changes constants","Source"],channels.map(row=>[
         esc(row.canal),esc(row.ventes_9m_2025_m_eur)+" M€",esc(row.ventes_9m_2026_m_eur)+" M€",esc(row.variation_changes_constants_pct)+" %",external(row.source)
       ]),"Ventes publiées par canal"):'';
+    const recentRetail=(window.orvanceRetail2026||[]).filter(row=>row.marque===item.name);
+    const retailTable=recentRetail.length?'<h3>Ventes retail à neuf mois</h3><p>Le périmètre couvre les ventes retail publiées par Prada Group. Le comparatif 2025 de Versace est indisponible sur ce périmètre.</p>'+table(
+      ["Janv.–sept. 2025","Janv.–sept. 2026","Croissance organique","Source"],recentRetail.map(row=>[
+        row.retail_9m_2025_m_eur?esc(row.retail_9m_2025_m_eur)+" M€":"—",esc(row.retail_9m_2026_m_eur)+" M€",
+        row.croissance_organique_9m_pct?esc(row.croissance_organique_9m_pct)+" %":"—",external(row.source)
+      ]),"Ventes retail publiées"):'';
     const stores=(window.orvanceStores||[]).filter(row=>row.marque===item.name);
     const storeTable=stores.length?'<h3>Réseau de boutiques monomarques</h3>'+table(
       ["Date","Zone","Canal","Boutiques","Source"],stores.map(row=>[
@@ -193,7 +199,7 @@ function initEntities(type) {
     const members=type==="groups"?brands.filter(b=>clean(b.group).replaceAll(" ","-")===item.id):[];
     byId("entity-result").innerHTML='<h2>'+esc(item.name)+'</h2>'+meta+coverage+
       (rows.length?table(headers,values,"Chiffres publiés pour "+item.name):'<p>Aucun chiffre d’affaires individuel retenu dans les publications consultées. Les totaux de groupe et de division restent sur leurs fiches.</p>')+
-      details+marginTable+regionTable+channelTable+storeTable+divisionInfo+(members.length?'<h3>Marques documentées</h3><ul class="related">'+members.map(b=>'<li>'+entityLink(b,"brands")+'</li>').join("")+'</ul>':"")+
+      details+marginTable+regionTable+channelTable+retailTable+storeTable+divisionInfo+(members.length?'<h3>Marques documentées</h3><ul class="related">'+members.map(b=>'<li>'+entityLink(b,"brands")+'</li>').join("")+'</ul>':"")+
       '<p><a href="#'+item.id+'" data-entity-id="'+item.id+'">Lien direct vers cette fiche</a> · <a href="COMPARATEUR.html#'+type+':'+item.id+'">Ajouter au comparateur</a></p>';
   }
   query.addEventListener("input",()=>render());

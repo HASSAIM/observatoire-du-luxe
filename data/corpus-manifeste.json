@@ -164,10 +164,10 @@
     },
     {
       "fichier": "entreprises-regions-2026.csv",
-      "lignes": 11,
-      "sha256": "039db293ba390811f566b82c7d5a9f24dc3dc3aac175a8d58a37270b2300ceb1",
+      "lignes": 14,
+      "sha256": "166d0899a9ffb4722abacf99f4bd26d58c7990f81dae5cb3e89f0e78a3bcb8b1",
       "controle_doublons": null,
-      "modifie_depuis_reference": false,
+      "modifie_depuis_reference": true,
       "dates_source_publiees": [],
       "sources": [
         "https://group.ferragamo.com/resource/blob/1248362/320659688b6620fd3f9165d6dbc76e81/2026-10-20-press-release-9m-2026-data.pdf",
@@ -490,7 +490,7 @@
       "lignes": 4,
       "sha256": "a955a0f81fc546418fa59ba404c4a525fe4b19819f82b891d268f532ad1b4d86",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://www.monclergroup.com/v3/assets/blt61bda6b71f29a239/blt6c4abb44a100eb8e/6ad8dfaab86e4454136a6ed7/Moncler-Group-Comunicato-Stampa-9M-2026.pdf"
@@ -519,6 +519,17 @@
       "dates_source_publiees": [],
       "sources": [
         "https://www.kering.com/api/download-file/?path=Kering_2023_Financial_Document_59f8c987cb.pdf"
+      ]
+    },
+    {
+      "fichier": "marques-retail-2026.csv",
+      "lignes": 4,
+      "sha256": "e59c34e520bf74a2315d0e64a81b0047ecbfa3d7d042d2c6c1a489fe9d4f010f",
+      "controle_doublons": null,
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/9M-2026/Prada-Group-9M26-analyst-presentation.pdf"
       ]
     },
     {
