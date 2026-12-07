@@ -1,7 +1,23 @@
 {
-  "date_controle": "2026-11-30",
+  "date_controle": "2026-12-07",
   "reference": "Version AVA précédente",
   "jeux": [
+    {
+      "fichier": "boutiques-prada.csv",
+      "lignes": 9,
+      "sha256": "5d284dd8d937825362906090fbca9b9ee9a9ff4c06cae1574d4a0416e331fc2f",
+      "controle_doublons": [
+        "marque",
+        "date",
+        "zone"
+      ],
+      "modifie_depuis_reference": true,
+      "dates_source_publiees": [],
+      "sources": [
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Group_Profile/2025/Agosto/PradaGroup_Who_We_Are_August_2025.pdf#page=16",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Group_Profile/2026/aprile/Prada-Group-Who-We-Are-EN-April-2026.pdf#page=15"
+      ]
+    },
     {
       "fichier": "burberry-retail-trimestriel.csv",
       "lignes": 8,
@@ -167,7 +183,7 @@
       "lignes": 14,
       "sha256": "166d0899a9ffb4722abacf99f4bd26d58c7990f81dae5cb3e89f0e78a3bcb8b1",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://group.ferragamo.com/resource/blob/1248362/320659688b6620fd3f9165d6dbc76e81/2026-10-20-press-release-9m-2026-data.pdf",
@@ -526,7 +542,7 @@
       "lignes": 4,
       "sha256": "e59c34e520bf74a2315d0e64a81b0047ecbfa3d7d042d2c6c1a489fe9d4f010f",
       "controle_doublons": null,
-      "modifie_depuis_reference": true,
+      "modifie_depuis_reference": false,
       "dates_source_publiees": [],
       "sources": [
         "https://www.pradagroup.com/content/dam/pradagroup/documents/investors/9M-2026/Prada-Group-9M26-analyst-presentation.pdf"
