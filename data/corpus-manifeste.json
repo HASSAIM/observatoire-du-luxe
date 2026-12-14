@@ -1,11 +1,11 @@
 {
-  "date_controle": "2026-12-07",
+  "date_controle": "2026-12-14",
   "reference": "Version AVA précédente",
   "jeux": [
     {
       "fichier": "boutiques-prada.csv",
-      "lignes": 9,
-      "sha256": "5d284dd8d937825362906090fbca9b9ee9a9ff4c06cae1574d4a0416e331fc2f",
+      "lignes": 12,
+      "sha256": "82b9a12855c046dbea7301e1fa5a42f679d63098dbeffc7ff8ddaf6d66906c5a",
       "controle_doublons": [
         "marque",
         "date",
@@ -15,6 +15,7 @@
       "dates_source_publiees": [],
       "sources": [
         "https://www.pradagroup.com/content/dam/pradagroup/documents/Group_Profile/2025/Agosto/PradaGroup_Who_We_Are_August_2025.pdf#page=16",
+        "https://www.pradagroup.com/content/dam/pradagroup/documents/Group_Profile/2025/Dicembre/Prada-Group-Who-We-Are-December.pdf#page=16",
         "https://www.pradagroup.com/content/dam/pradagroup/documents/Group_Profile/2026/aprile/Prada-Group-Who-We-Are-EN-April-2026.pdf#page=15"
       ]
     },
